@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>GlassChat</title>
 <style>
+:root{color-scheme:dark;background:#000}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,sans-serif;background:#000;color:#fff;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden}
 .phone{--fs:16px;position:relative;width:390px;height:min(844px,calc(100dvh - 32px));border-radius:52px;background:#000;overflow:hidden;box-shadow:0 0 0 2px #555,0 0 0 9px #161616;isolation:isolate}
@@ -15,6 +18,7 @@ button{cursor:pointer}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
 
 .glass{background:linear-gradient(135deg,#ffffff1f,#ffffff08 45%,#ffffff12);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 1px 1px 1px #ffffff40,inset -1px -1px 1px #ffffff18,inset 0 0 14px #ffffff0d,0 8px 28px #0007}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:linear-gradient(135deg,#2a3340e6,#10151cee)}}
 .press{transition:transform .35s cubic-bezier(.3,2,.4,1)}
 .press:active{transform:scale(.9)}
 .round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -181,6 +185,52 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 #viewer img{max-width:94%;max-height:88%;border-radius:20px;animation:pop .4s}
 .toast{position:absolute;z-index:10;top:74px;left:50%;width:max-content;max-width:90%;text-align:center;padding:9px 18px;border-radius:22px;font-size:13px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.3,1.5,.5,1)}
 .toast.show{transform:translate(-50%,0);opacity:1}
+
+#market{transform:translateX(105%);z-index:6}.market #market{transform:none}
+.coin{vertical-align:-.2em;flex:none}
+.nft{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--c1),var(--c2));transition:opacity .26s}
+.nft::before{content:"";position:absolute;inset:-22%;background:var(--pat) center/cover;pointer-events:none}
+.nft.rot::before{animation:spin 90s linear infinite}
+.nft::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff44 50%,transparent 65%);transform:translateX(-130%);animation:sheen 5.5s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes sheen{55%,100%{transform:translateX(130%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nft.swap{opacity:.45}
+.nft .mdl{position:relative;z-index:1;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 8px 10px #0006);animation:bob 3.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-3%) rotate(-3deg)}to{transform:translateY(3%) rotate(3deg)}}
+.nft .mdl.sil{filter:brightness(0) opacity(.5);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.nft.flick{animation:tk .12s}
+@keyframes tk{50%{filter:brightness(1.4)}}
+.nft small{position:relative;z-index:1;color:#fff9}
+.nft .num{position:absolute;z-index:2;top:6px;right:8px;font-style:normal;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px #0009}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.nftbtn{display:block;width:100%;border-radius:20px}
+.nftbtn .nft{border-radius:18px}
+.sec{display:flex;justify-content:space-between;margin:10px 8px 10px;font-weight:600}
+.sec span{color:#ffffff80;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcard{border-radius:26px;padding:8px;text-align:left;display:grid;gap:6px}
+.mcard b{padding:0 4px;font-size:15px}
+.price{display:flex;gap:6px;align-items:center;color:#ffd166;padding:0 4px 4px;font-weight:600}
+.balbox{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.balbox b{display:block;font-size:30px}.balbox small{color:#ffffff80}
+.sheetwrap{z-index:12}
+.sh{width:min(350px,92%);max-height:94%;overflow-y:auto;border-radius:32px;padding:12px;scrollbar-width:none;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.sh::-webkit-scrollbar{display:none}
+.sh h3{font-size:22px;text-align:center;margin:12px 0 6px}
+.sh .stage{margin-bottom:10px;border-radius:24px}
+.stage #live{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.stage #live.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.sw2{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px;box-shadow:inset 0 0 0 1.5px #fff6}
+.numtag{color:#63bdf5}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:4;pointer-events:none}
+.flash.go{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.confetti{position:absolute;inset:0;z-index:5;pointer-events:none}
+.confetti i{position:absolute;left:50%;top:50%;width:8px;height:13px;border-radius:2px;animation:fly 1.5s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.coinform input{min-width:0}
+.coinform button{white-space:nowrap}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -259,6 +309,11 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
   </form>
 </section>
 
+<section class="screen" id="market">
+  <div class="scroll page" id="marketPage"></div>
+  <header class="top"><button class="glass round press" id="marketBack" data-ic="back" aria-label="Назад из маркета"></button></header>
+</section>
+<div class="overlay sheetwrap" id="sheet" hidden></div>
 <div class="overlay" id="menu" hidden></div>
 <div class="overlay" id="viewer" hidden></div>
 <div class="glass toast" id="toast"></div>
@@ -307,7 +362,7 @@ function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');cl
 
 /* ================= СОСТОЯНИЕ (приходит из Firebase) ================= */
 const COLORS=["#ff8a65,#d6417b","#4facfe,#2458c7","#43e0a0,#13806f","#a18cd1,#6a47b8","#ffd26f,#e0782f","#8ea3b8,#465a70","#5ac8fa,#2f6fd6"];
-let uidNow=null,users={},ucs={},mt={pins:{},muted:{},size:16,anim:true},presence={},isAdmin=false;
+let uidNow=null,users={},ucs={},mt={pins:{},muted:{},size:16,anim:true},presence={},isAdmin=false,nfts={},bal={},balAll=false;
 let subs=[],chatSubs=[],registering=false,listAnim=true;
 const me=()=>users[uidNow];
 const normUser=(id,v)=>({id,name:"",user:"",bio:"",avatar:"",verified:false,...v,extra:Object.keys(v.extra||{}),color:COLORS[Math.floor(parseInt(hash(id),36))%COLORS.length]});
@@ -392,7 +447,9 @@ async function boot(id){
     const msg="Профиль не найден. Зарегистрируйся заново или проверь правила базы";
     teardown();await signOut(auth).catch(()=>{});showAuth();fail(msg);return;
   }
-  wait('admins/'+id,s=>isAdmin=s.exists());
+  wait('admins/'+id,s=>{isAdmin=s.exists();if(isAdmin&&!balAll){balAll=true;subs.push(onValue(R('balances'),b=>{bal={...(b.val()||{}),[id]:bal[id]||0};refreshBal()},dbErr))}});
+  wait('balances/'+id,s=>{bal[id]=s.val()||0;refreshBal()});
+  wait('nfts',s=>{nfts=s.val()||{};onNfts()});
   wait('userChats/'+id,s=>{ucs=s.val()||{};if(tab===0)renderList()});
   wait('userMeta/'+id,s=>{const v=s.val()||{};mt={pins:{},muted:{},size:16,anim:true,...v};applyPrefs();if(tab===0)renderList()});
   wait('presence',s=>{presence=s.val()||{};if(tab===0)renderList();drawWho()});
@@ -400,11 +457,11 @@ async function boot(id){
     if(!s.val())return;const p=R('presence/'+id);
     onDisconnect(p).set({online:false,t:serverTimestamp()}).then(()=>set(p,{online:true,t:serverTimestamp()}));
   }));
-  $('#auth').hidden=true;$('#q').value="";showTab(0);
+  await ART;$('#auth').hidden=true;$('#q').value="";showTab(0);
 }
 function teardown(){
   subs.forEach(f=>f());subs=[];unwatchChat();stopAudio();stopRec(false);
-  uidNow=null;users={};ucs={};presence={};isAdmin=false;cur=null;editing=false;
+  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};bal={};balAll=false;cur=null;editing=false;closeSheet();
   mt={pins:{},muted:{},size:16,anim:true};app.className="phone";app.style.removeProperty('--fs');
 }
 function onUsers(){if(tab===0&&uidNow)renderList();if(cur)drawWho();if(app.classList.contains('admin'))renderAdmin()}
@@ -674,8 +731,9 @@ function openProfile(id){
   box.innerHTML=hero(u,status(u))+
     `<div class="acts"><button class="glass press" id="toChat">${icon('chat')}Чат</button><button class="glass press" id="mute">${icon('bell')}<span>${mt.muted[id]?'Вкл. звук':'Без звука'}</span></button></div>
     <div class="glass card"><div class="fr">@${esc(u.user)}${also(u)}<small>Имя пользователя</small></div>${row(u.bio,'О себе')}</div>
-    <div class="glass card"><div class="fr">Медиа</div></div>`+
+    ${nftGrid(id)}<div class="glass card"><div class="fr">Медиа</div></div>`+
     (pics.length?`<div class="media">${pics.map(m=>`<img src="${m.src}" alt="Фото">`).join('')}</div>`:'<div class="empty">Пока нет фото</div>');
+  bindNfts(box);
   box.querySelectorAll('.media img').forEach(i=>i.onclick=()=>view(i.src));
   box.querySelector('#toChat').onclick=()=>app.classList.remove('info');
   box.querySelector('#mute').onclick=e=>{const v=!mt.muted[id];mt.muted[id]=v;set(R(`userMeta/${uidNow}/muted/${id}`),v||null).catch(dbErr);e.currentTarget.querySelector('span').textContent=v?'Вкл. звук':'Без звука'};
@@ -691,6 +749,7 @@ function renderProfile(){
     `<div class="acts"><button class="glass press" id="setAva">${icon('clip')}Выбрать фото</button>${u.avatar?`<button class="glass press danger" id="delAva">${icon('trash')}Убрать фото</button>`:''}<button class="glass press" id="editBtn">${icon('edit')}${editing?'Готово':'Изменить'}</button></div>`+
     (editing?`<div class="glass card">${field('name','Имя',40)}${field('user','Имя пользователя',32)}${field('bio','О себе',70)}</div>`
     :`<div class="glass card"><div class="fr">@${esc(u.user)}${also(u)}<small>Имя пользователя</small></div><div class="fr">${esc(u.bio||"Пока ничего")}<small>О себе</small></div></div>`);
+  if(!editing){box.insertAdjacentHTML('beforeend',nftGrid(uidNow));bindNfts(box)}
   box.querySelector('#setAva').onclick=()=>$('#avaIn').click();
   box.querySelector('#delAva')?.addEventListener('click',()=>set(R(`users/${uidNow}/avatar`),"").then(()=>{renderProfile()}).catch(dbErr));
   box.querySelector('#editBtn').onclick=async()=>{
@@ -716,11 +775,14 @@ function applyPrefs(){app.style.setProperty('--fs',mt.size+'px');app.classList.t
 function renderSettings(){
   const box=$('#settings');
   box.innerHTML=`<h2 class="title">Настройки</h2>
+    <div class="glass card balbox">${coin(30)}<div><b class="balv">${fmt(bal[uidNow])}</b><small>GlassCoins</small></div></div>
+    <button class="glass big-btn press blue" id="openMarket">Маркет NFT</button>
     <div class="hint">Размер текста в чатах: <b id="sizeV">${mt.size}</b></div>
     <div class="glass card"><div class="sample"><div class="msg glass">Привет! Как тебе такой размер?</div><div class="msg glass me">Самое то 👌</div></div>
       <div class="fr"><input type="range" id="size" min="13" max="22" value="${mt.size}" aria-label="Размер текста"></div></div>
     <div class="glass card"><button class="fr toggle ${mt.anim?'on':''}" id="anim">Анимации<span class="sw"></span></button></div>
     <button class="glass big-btn press danger" id="logout">Выйти из аккаунта</button>`;
+  $('#openMarket').onclick=openMarket;
   $('#size').oninput=e=>{mt.size=+e.target.value;$('#sizeV').textContent=mt.size;applyPrefs()};
   $('#size').onchange=()=>set(R(`userMeta/${uidNow}/size`),mt.size).catch(dbErr);
   $('#anim').onclick=e=>{mt.anim=!mt.anim;e.currentTarget.classList.toggle('on',mt.anim);applyPrefs();set(R(`userMeta/${uidNow}/anim`),mt.anim).catch(dbErr)};
@@ -728,6 +790,355 @@ function renderSettings(){
     try{await set(R('presence/'+uidNow),{online:false,t:serverTimestamp()})}catch{}
     await signOut(auth);
   };
+}
+
+
+/* ================= 3D-ДВИЖОК (чистый WebGL, без библиотек) ================= */
+const M={
+ mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o},
+ T:(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],
+ S:(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1],
+ RX:a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},
+ RY:a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},
+ RZ:a=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},
+ P:(f,asp,n,fa)=>{const t=1/Math.tan(f/2);return[t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]}
+};
+function normalMat(m){
+  const a=m[0],b=m[1],c=m[2],d=m[4],e=m[5],f=m[6],g=m[8],h=m[9],i=m[10];
+  const c00=e*i-f*h,c01=-(b*i-c*h),c02=b*f-c*e,c10=-(d*i-f*g),c11=a*i-c*g,c12=-(a*f-c*d),c20=d*h-e*g,c21=-(a*h-b*g),c22=a*e-b*d;
+  const det=(a*c00+d*c01+g*c02)||1;
+  return[c00,c10,c20,c01,c11,c21,c02,c12,c22].map(v=>v/det);
+}
+const xf=(t={})=>{let m=M.T(...(t.p||[0,0,0]));if(t.rz)m=M.mul(m,M.RZ(t.rz));if(t.ry)m=M.mul(m,M.RY(t.ry));if(t.rx)m=M.mul(m,M.RX(t.rx));if(t.s)m=M.mul(m,M.S(...t.s));return m};
+
+/* геометрия: поверхности вращения */
+function lathe(prof,seg=32,a0=0,a1=Math.PI*2){
+  const pos=[],nrm=[],idx=[],n=prof.length;
+  const pn=prof.map((p,i)=>{
+    if(p.length>=4)return[p[2],p[3]];
+    const A=prof[Math.max(0,i-1)],B=prof[Math.min(n-1,i+1)],dr=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dr,dy)||1;
+    return[dy/l,-dr/l];
+  });
+  for(let i=0;i<n;i++)for(let j=0;j<=seg;j++){
+    const a=a0+(a1-a0)*j/seg,s=Math.sin(a),c=Math.cos(a);
+    pos.push(prof[i][0]*s,prof[i][1],prof[i][0]*c);nrm.push(pn[i][0]*s,pn[i][1],pn[i][0]*c);
+  }
+  for(let i=0;i<n-1;i++)for(let j=0;j<seg;j++){const p=i*(seg+1)+j,q=p+seg+1;idx.push(p,q,p+1,p+1,q,q+1)}
+  return{pos,nrm,idx};
+}
+const merge=list=>{const o={pos:[],nrm:[],idx:[]};for(const g of list){const k=o.pos.length/3;o.pos.push(...g.pos);o.nrm.push(...g.nrm);o.idx.push(...g.idx.map(i=>i+k))}return o};
+const arc=(r,a,b,k=18)=>Array.from({length:k+1},(_,i)=>{const t=a+(b-a)*i/k;return[r*Math.cos(t),r*Math.sin(t),Math.cos(t),Math.sin(t)]});
+const sph=()=>lathe(arc(1,-Math.PI/2,Math.PI/2,18),28);
+const dome=()=>lathe(arc(1,0,Math.PI/2,12),32);
+const cyl=(r1,r2,h,y0=0,seg=40)=>merge([
+  lathe([[r1,y0],[r2,y0+h]],seg),
+  lathe([[r2,y0+h,0,1],[0,y0+h,0,1]],seg),
+  lathe([[0,y0,0,-1],[r1,y0,0,-1]],seg)]);
+const torus=(R,r,seg=44)=>lathe(Array.from({length:15},(_,k)=>{const v=k/14*Math.PI*2;return[R+r*Math.cos(v),r*Math.sin(v),Math.cos(v),Math.sin(v)]}),seg);
+
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const mk=(g,c,o={},t={})=>({g,m:{c:hx(c),spec:o.spec??.25,shine:o.shine??30,fuzz:o.fuzz??0,e:o.e?hx(o.e):[0,0,0],pulse:o.pulse||0},t});
+const SPH=sph(),DOME=dome();
+const ball=(c,o,p,s,rot={})=>mk(SPH,c,o,{p,s,...rot});
+
+const SPHLO=lathe(arc(1,-Math.PI/2,Math.PI/2,6),10);
+const xg=(g,t)=>{const m=xf(t),nm=normalMat(m),pos=[],nrm=[];
+  for(let i=0;i<g.pos.length;i+=3){const x=g.pos[i],y=g.pos[i+1],z=g.pos[i+2];
+    pos.push(m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]);
+    const a=g.nrm[i],b=g.nrm[i+1],c=g.nrm[i+2],nx=nm[0]*a+nm[3]*b+nm[6]*c,ny=nm[1]*a+nm[4]*b+nm[7]*c,nz=nm[2]*a+nm[5]*b+nm[8]*c,l=Math.hypot(nx,ny,nz)||1;
+    nrm.push(nx/l,ny/l,nz/l)}
+  return{pos,nrm,idx:g.idx}};
+const blobs=list=>merge(list.map(([p,s,ry,rz])=>xg(SPHLO,{p,s,ry,rz})));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+function modelDefs(){
+  const out={};
+  /* плюшевый зайка (оригинальный персонаж) */
+  {const cr='#f3e6d3',lt='#fff7ea',pk='#f4a6b8',bl='#2f86e6',fz={fuzz:.9,spec:.03},P=[];
+   P.push(ball(cr,fz,[0,-.52,0],[.6,.6,.52]),ball(cr,fz,[0,.5,0],[.8,.68,.66]),ball(lt,fz,[0,-.5,.34],[.36,.4,.2]));
+   for(const x of[-1,1]){
+     P.push(ball(cr,fz,[x*.34,1.22,-.02],[.19,.55,.15],{rz:-x*.16}),ball(pk,{fuzz:.6,spec:.03},[x*.34-x*.01,1.2,.08],[.1,.42,.07],{rz:-x*.16}),
+       ball('#1a1620',{spec:.95,shine:100},[x*.28,.56,.56],[.09,.115,.06]),
+       ball('#ffffff',{spec:0,e:'#ffffff'},[x*.28+.03,.6,.615],[.032,.034,.02]),ball('#ffffff',{spec:0,e:'#cfe8ff'},[x*.28-.025,.51,.62],[.015,.015,.012]),
+       ball(pk,{fuzz:.6,spec:0},[x*.5,.36,.42],[.1,.065,.04]),
+       ball(cr,fz,[x*.62,-.42,.2],[.15,.31,.15],{rz:x*.55}),ball(cr,fz,[x*.33,-1.08,.24],[.25,.2,.33]),ball(pk,{fuzz:.4,spec:.05},[x*.33,-1.03,.55],[.12,.1,.04]),
+       ball('#3a2a24',{spec:.2},[x*.038,.325,.68],[.04,.009,.01],{rz:-x*.5}));
+   }
+   P.push(ball(lt,fz,[0,.35,.52],[.26,.18,.16]),ball('#e0708c',{spec:.7,shine:60},[0,.43,.675],[.06,.045,.04]),
+     ball('#ffffff',fz,[0,-.85,-.52],[.18,.18,.18]),
+     mk(torus(.58,.11),bl,{fuzz:.5,spec:.12},{p:[0,-.04,0],s:[1,1,.9]}),
+     ball(bl,{fuzz:.5,spec:.12},[.42,-.42,.44],[.11,.3,.06],{rz:-.22}),ball('#ffffff',{fuzz:.5,spec:.1},[.43,-.72,.45],[.11,.05,.06],{rz:-.22}),
+     mk(blobs(Array.from({length:7},(_,k)=>[[0,-.12-k*.095,.545-k*.002],[.012,.03,.012]])),'#d4bb98',{spec:0}));
+   out.plush={parts:P,base:M.T(0,-.1,0)};}
+  /* кепка */
+  {const bl='#2563eb',dk='#1d4ed8',P=[],S=[1,1,1];
+   const yb=r=>(r<=1.15?-(r-.8)*.114:-.04-(r-1.15)*.225)+.012;
+   P.push(mk(DOME,bl,{spec:.4,shine:40},{p:[0,.02,0],s:[.86,.8,.94]}),
+     mk(lathe(arc(1,0,Math.PI/2,12),26,-.95,.95),'#f4f7ff',{spec:.35,shine:40},{p:[0,.02,0],s:[.872,.812,.956]}),
+     mk(cyl(.87,.87,.1,-.04),'#1e40af',{spec:.3},{s:[1,1,1.08]}),
+     ball('#ffcc55',{spec:.8,shine:60},[0,.83,0],[.09,.09,.09]),
+     mk(lathe([[.8,.0],[1.15,-.04],[1.55,-.13]],20,-1.1,1.1),bl,{spec:.35}),
+     mk(lathe([[.8,-.06],[1.15,-.1],[1.55,-.17]],20,-1.1,1.1),dk,{spec:.2}),
+     mk(lathe([[1.55,-.13],[1.55,-.17]],20,-1.1,1.1),'#1e3a8a'),
+     mk(torus(.2,.028),'#ffcc55',{spec:.9,shine:70},{p:[0,.36,.9],rx:Math.PI/2-.3}),
+     ball('#ffcc55',{spec:.9,shine:70},[0,.36,.9],[.2,.2,.04],{rx:-.3}),ball('#fff4c2',{spec:0,e:'#ffe9a0'},[0,.36,.93],[.07,.07,.02],{rx:-.3}));
+   const seam=[];for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<1)continue;
+     for(let i=1;i<=11;i++){const ph=i/12*Math.PI/2;seam.push([[Math.cos(ph)*Math.sin(a)*.875,Math.sin(ph)*.812+.02,Math.cos(ph)*Math.cos(a)*.96],[.02,.02,.02]])}}
+   P.push(mk(blobs(seam),'#1b3fa8',{spec:.1}));
+   const st=[];for(const r of[1.0,1.25,1.45])for(let a=-.95;a<=.95;a+=.11)st.push([[Math.sin(a)*r,yb(r*Math.cos(a)*0+r),Math.cos(a)*r],[.014,.014,.014]]);
+   P.push(mk(blobs(st),'#9fbcff',{spec:.2}));
+   for(const a of[-.85,-.45,.45,.85])P.push(ball('#e8efff',{spec:.8,shine:60},[Math.sin(a)*.8,.52,Math.cos(a)*.88],[.035,.035,.03]));
+   out.cap={parts:P,base:M.mul(M.T(0,-.22,-.4),M.RX(.0))};}
+  /* сигара */
+  {const P=[];
+   P.push(mk(lathe([[.24,-.9],[.24,-.5],[.245,.5],[.24,.95],[.2,1.07],[.1,1.13],[0,1.15,0,1]],40),'#8a5428',{spec:.35,shine:16}),
+     mk(lathe([[0,-1.23,0,-1],[.13,-1.21],[.2,-1.13],[.225,-1.0],[.22,-.9]],32),'#c4c4c4',{spec:.12,shine:10}),
+     mk(lathe([[0,-1.228,0,-1],[.16,-1.215,0,-1]],32),'#ffa23a',{spec:0,e:'#ff4a10',pulse:1}),
+     mk(cyl(.255,.255,.3,.3),'#f2c14e',{spec:.9,shine:60}),mk(cyl(.262,.262,.09,.405),'#d63b3b',{spec:.6,shine:40}),
+     mk(torus(.258,.014,36),'#ffe08a',{spec:.9},{p:[0,.3,0]}),mk(torus(.258,.014,36),'#ffe08a',{spec:.9},{p:[0,.6,0]}));
+   for(const y of[-.7,-.45,-.2,.05,.8])P.push(mk(torus(.246,.012,36),'#5a3515',{spec:.1},{p:[0,y,0]}));
+   for(const y of[-1.0,-1.07,-1.14])P.push(mk(torus(y>-1.1?.222:.2,.01,32),'#a8a8a8',{spec:.05},{p:[0,y,0]}));
+   out.cigar={parts:P,base:M.RZ(.95),smoke:{from:[0,-1.22,0],n:8}};}
+  /* торт */
+  {const P=[],sp='#e8b27a',cr='#fff1f5',pk='#ff8fb1';
+   P.push(mk(cyl(1.3,1.3,.06,-.95,56),'#f1f5f9',{spec:.7,shine:60}),mk(torus(1.3,.03,56),'#ffd27a',{spec:.8,shine:60},{p:[0,-.92,0]}),
+     mk(cyl(.95,.95,.55,-.89),sp,{spec:.1}),mk(cyl(.97,.97,.08,-.64),cr,{spec:.3}),mk(cyl(.96,.96,.1,-.34),pk,{spec:.5,shine:40}),
+     mk(cyl(.68,.68,.45,-.26),sp,{spec:.1}),mk(cyl(.7,.7,.07,-.08),cr,{spec:.3}),mk(cyl(.69,.69,.1,.19),'#ffffff',{spec:.5,shine:40}),
+     mk(torus(.69,.05),pk,{spec:.5},{p:[0,.29,0]}),mk(torus(.96,.06),pk,{spec:.5},{p:[0,-.24,0]}),
+     mk(cyl(.055,.055,.44,.29,20),'#ffd1e0',{spec:.5}),
+     mk(lathe([[0,.0],[.07,.04],[.075,.12],[.05,.24],[.02,.33],[0,.38]],18),'#ffd54a',{spec:0,e:'#ff9d1a',pulse:1},{p:[0,.74,0]}));
+   const drips=[],pearls=[],dol=[];
+   for(let k=0;k<14;k++){const a=k/14*6.283,l=.1+(k%3)*.07;drips.push([[.69*Math.sin(a),.19-l*.5,.69*Math.cos(a)],[.065,l,.065]])}
+   for(let k=0;k<28;k++){const a=k/28*6.283;pearls.push([[.97*Math.sin(a),-.62,.97*Math.cos(a)],[.05,.05,.05]])}
+   for(let k=0;k<10;k++){const a=k/10*6.283;dol.push([[.56*Math.sin(a),.32,.56*Math.cos(a)],[.095,.085,.095]])}
+   P.push(mk(blobs(drips),'#ffffff',{spec:.5,shine:40}),mk(blobs(pearls),'#fffaf0',{spec:.9,shine:80}),mk(blobs(dol),'#ffd9e6',{spec:.5,shine:40}));
+   for(const[c,off]of[['#ff4d6d',0],['#4dc3ff',1],['#ffd23f',2],['#7be495',3]]){
+     const g=[];for(let k=0;k<14;k++){const top=k%2,rr=top?.1+rnd()*.4:.76+rnd()*.17,a=rnd()*6.283;g.push([[rr*Math.sin(a),(top?.295:-.235),rr*Math.cos(a)],[.05,.012,.014],rnd()*3])}
+     P.push(mk(blobs(g),c,{spec:.5,shine:40}))}
+   for(let k=0;k<3;k++){const a=k/3*6.283+.4,x=.3*Math.sin(a),z=.3*Math.cos(a);
+     P.push(ball('#e11d48',{spec:.95,shine:90},[x,.42,z],[.14,.14,.14]),ball('#ffffff',{spec:0,e:'#ffffff'},[x+.045,.48,z+.07],[.03,.03,.03]),
+       mk(cyl(.01,.01,.14,0,8),'#3d7a2a',{spec:.2},{p:[x*1.05,.53,z*1.05],rz:-.4}))}
+   out.cake={parts:P,base:M.T(0,-.05,0)};}
+  return out;
+}
+
+const GL=(()=>{
+  try{
+    const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+    if(!gl)return null;
+    const CAM=6.4;
+    const vs=`attribute vec3 aP,aN;uniform mat4 uM,uVP;uniform mat3 uNM;varying vec3 vN,vW,vL;
+      void main(){vec4 w=uM*vec4(aP,1.);vL=aP;vW=w.xyz;vN=normalize(uNM*aN);gl_Position=uVP*w;}`;
+    const fs=`precision mediump float;varying vec3 vN,vW,vL;uniform vec3 uC,uE;uniform float uSpec,uShine,uFuzz,uAlpha;
+      void main(){
+        vec3 V=normalize(vec3(0.,0.,${CAM.toFixed(1)})-vW),n=normalize(vN);if(dot(n,V)<0.)n=-n;
+        vec3 L1=normalize(vec3(-.5,.8,.9)),L2=normalize(vec3(.9,.2,.4)),L3=normalize(vec3(0.,-.5,-.8));
+        float d=max(dot(n,L1),0.)*.8+max(dot(n,L2),0.)*.3+max(dot(n,L3),0.)*.18;
+        vec3 H=normalize(L1+V);float s=pow(max(dot(n,H),0.),uShine)*uSpec;
+        float rim=pow(1.-max(dot(n,V),0.),2.2);
+        float nz=fract(sin(dot(floor(vL*90.),vec3(12.9898,78.233,37.719)))*43758.5453);
+        vec3 col=uC*(.36+d)*(1.+uFuzz*(nz-.5)*.34)+vec3(s)+rim*uFuzz*(uC*.5+.35)+uE;
+        gl_FragColor=vec4(col*uAlpha,uAlpha);}`;
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    const u=n=>gl.getUniformLocation(pr,n),U={M:u('uM'),VP:u('uVP'),NM:u('uNM'),C:u('uC'),E:u('uE'),Sp:u('uSpec'),Sh:u('uShine'),Fz:u('uFuzz'),Al:u('uAlpha')};
+    const aP=gl.getAttribLocation(pr,'aP'),aN=gl.getAttribLocation(pr,'aN');
+    const buf=(d,t)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+    const up=g=>({p:buf(new Float32Array(g.pos),gl.ARRAY_BUFFER),n:buf(new Float32Array(g.nrm),gl.ARRAY_BUFFER),i:buf(new Uint16Array(g.idx),gl.ELEMENT_ARRAY_BUFFER),c:g.idx.length});
+    const defs=modelDefs(),models={},sb=up(SPH);
+    for(const[k,d]of Object.entries(defs))models[k]={base:d.base,smoke:d.smoke?{...d.smoke,b:sb}:null,parts:d.parts.map(p=>({m:p.m,t:xf(p.t),b:up(p.g)}))};
+    const bind=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i)};
+    return{cv,models,size(w,h){cv.width=w;cv.height=h},
+      draw(type,{yaw=0,pitch=0,t=0}={}){
+        const md=models[type],w=cv.width,h=cv.height;
+        gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix4fv(U.VP,false,M.mul(M.P(.61,w/h,1,30),M.T(0,0,-CAM)));
+        const G=M.mul(M.mul(M.RX(pitch),M.RY(yaw)),md.base);
+        gl.uniform1f(U.Al,1);
+        for(const p of md.parts){
+          const m=M.mul(G,p.t);gl.uniformMatrix4fv(U.M,false,m);gl.uniformMatrix3fv(U.NM,false,normalMat(m));
+          const k=p.m.pulse?.75+.25*Math.sin(t*6):1;
+          gl.uniform3fv(U.C,p.m.c);gl.uniform3f(U.E,p.m.e[0]*k,p.m.e[1]*k,p.m.e[2]*k);
+          gl.uniform1f(U.Sp,p.m.spec);gl.uniform1f(U.Sh,p.m.shine);gl.uniform1f(U.Fz,p.m.fuzz);
+          bind(p.b);gl.drawElements(gl.TRIANGLES,p.b.c,gl.UNSIGNED_SHORT,0);
+        }
+        if(md.smoke){
+          const f=md.smoke.from,v=M.mul(G,M.T(f[0],f[1],f[2])),e=[v[12],v[13],v[14]];
+          gl.depthMask(false);bind(md.smoke.b);gl.uniform3f(U.C,.82,.84,.88);gl.uniform3f(U.E,.04,.04,.05);gl.uniform1f(U.Sp,0);gl.uniform1f(U.Fz,.4);
+          for(let i=0;i<md.smoke.n;i++){
+            const ph=(t*.28+i/md.smoke.n)%1,x=e[0]+Math.sin(ph*7+i*2.1)*.14*ph*2,y=e[1]+.1+ph*1.7,z=e[2]+Math.cos(ph*5+i)*.1*ph*2,r=.07+ph*.3;
+            const m=M.mul(M.T(x,y,z),M.S(r,r,r));gl.uniformMatrix4fv(U.M,false,m);gl.uniformMatrix3fv(U.NM,false,normalMat(m));
+            gl.uniform1f(U.Al,.42*(1-ph)*Math.min(1,ph*9));gl.drawElements(gl.TRIANGLES,md.smoke.b.c,gl.UNSIGNED_SHORT,0);
+          }
+          gl.depthMask(true);
+        }
+        }};
+  }catch(e){console.error('WebGL:',e);return null}
+})();
+
+/* ================= КАТАЛОГ NFT ================= */
+const ITEMS={
+  plush:{name:"Плюш Глассик",price:5000,about:"Мягкий плюшевый зайка в синем шарфе"},
+  cap:{name:"Кепка",price:2500,about:"Бейсболка с золотым значком"},
+  cigar:{name:"Сигара",price:10000,about:"Выдержанная сигара с тлеющим кончиком"},
+  cake:{name:"Торт",price:1500,about:"Праздничный торт со свечой и вишней"}
+};
+const BGS=[
+  {n:"Сапфир",a:"#4da3ff",b:"#0b3a8a"},{n:"Изумруд",a:"#3ddc97",b:"#0a5a45"},{n:"Рубин",a:"#ff5d73",b:"#7a1030"},
+  {n:"Аметист",a:"#b57bff",b:"#4a1a8f"},{n:"Янтарь",a:"#ffc14d",b:"#9a4a05"},{n:"Графит",a:"#7f8a99",b:"#171b22"},
+  {n:"Бирюза",a:"#35e0d0",b:"#0a5560"},{n:"Розовый кварц",a:"#ff9fd0",b:"#8a2a66"},{n:"Мята",a:"#a8f0c8",b:"#2f8a6a"},
+  {n:"Закат",a:"#ff8a5c",b:"#7a1f55"},{n:"Океан",a:"#4de0ff",b:"#0a2f7a"},{n:"Лайм",a:"#d4f55a",b:"#4a6a0a"}
+];
+const fmt=n=>Number(n||0).toLocaleString('ru');
+const coin=(s=18)=>`<svg class="coin" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f5b83a" stroke="#c98412" stroke-width="1.5"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#ffe08a" stroke-width="1.4"/><path d="M9.3 8.8c.7-1 1.8-1.5 3.2-1.3" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".85"/></svg>`;
+
+/* снимки моделей и узор фона */
+const SNAP={},PAT={};
+const ART=(async()=>{
+  if(!GL)return;
+  for(const t of Object.keys(ITEMS)){
+    GL.size(512,512);GL.draw(t,{yaw:.55,pitch:.16});SNAP[t]=GL.cv.toDataURL('image/png');
+    const img=new Image();img.src=SNAP[t];await img.decode();
+    const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.globalAlpha=.24;
+    const put=(cx,cy,s,a)=>{x.save();x.translate(cx*360,cy*360);x.rotate(a);x.drawImage(img,-s*180,-s*180,s*360,s*360);x.restore()};
+    for(let k=0;k<8;k++){const a=k/8*6.283;put(.5+.36*Math.cos(a),.5+.36*Math.sin(a),.13,a+1.2)}
+    for(let k=0;k<12;k++){const a=k/12*6.283+.26;put(.5+.54*Math.cos(a),.5+.54*Math.sin(a),.15,-a)}
+    PAT[t]=c.toDataURL('image/png');
+  }
+  const st=document.createElement('style');
+  st.textContent=Object.keys(PAT).map(t=>`.p-${t}{--pat:url(${PAT[t]})}`).join('\n');document.head.append(st);
+})();
+
+const tile=(type,bg,extra='',cls='')=>{const b=BGS[bg]||BGS[0];return`<div class="nft ${cls} p-${type}" style="--c1:${b.a};--c2:${b.b}">${extra}${SNAP[type]?`<img class="mdl" src="${SNAP[type]}" alt="">`:'<small>3D недоступно</small>'}</div>`};
+const setBg=(el,i)=>{const b=BGS[i%BGS.length];el.style.setProperty('--c1',b.a);el.style.setProperty('--c2',b.b)};
+
+/* живая 3D-модель в контейнере */
+const Live={raf:0,yaw:.55,drag:null,
+  mount(el,type){
+    this.unmount();if(!GL){return false}
+    const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round((r.width||300)*d),h=Math.round((r.height||300)*d);
+    GL.size(w,h);GL.cv.style.cssText='width:100%;height:100%;display:block;touch-action:none;cursor:grab';el.append(GL.cv);
+    const t0=performance.now();let last=t0;
+    GL.cv.onpointerdown=e=>{this.drag=e.clientX;GL.cv.setPointerCapture(e.pointerId)};
+    GL.cv.onpointermove=e=>{if(this.drag!=null){this.yaw+=(e.clientX-this.drag)*.012;this.drag=e.clientX}};
+    GL.cv.onpointerup=GL.cv.onpointercancel=()=>{this.drag=null};
+    const loop=now=>{const t=(now-t0)/1000;if(this.drag==null)this.yaw+=(now-last)*.0009;last=now;
+      GL.draw(type,{yaw:this.yaw,pitch:.16+Math.sin(t*.9)*.05,t});this.raf=requestAnimationFrame(loop)};
+    this.raf=requestAnimationFrame(loop);return true;
+  },
+  unmount(){cancelAnimationFrame(this.raf);this.raf=0;GL?.cv.remove()}
+};
+
+/* ================= БАЛАНС, ПРОФИЛЬ, МАРКЕТ ================= */
+function refreshBal(){$$('.balv').forEach(e=>{e.textContent=fmt(bal[e.dataset.ub||uidNow])})}
+function onNfts(){if(uidNow&&tab===2&&!editing&&!app.classList.contains('info'))renderProfile()}
+const nftsOf=id=>Object.entries(nfts).map(([k,n])=>({id:k,...n})).filter(n=>n.owner===id&&ITEMS[n.type]&&BGS[n.bg]).sort((a,b)=>b.time-a.time);
+function nftGrid(id){
+  const l=nftsOf(id);
+  return`<div class="sec">Подарки <span>${l.length||"пока нет"}</span></div>`+(l.length?`<div class="ngrid">${l.map(n=>`<button class="nftbtn press" data-n="${n.id}" aria-label="${ITEMS[n.type].name} №${n.num}">${tile(n.type,n.bg,`<i class="num">#${n.num}</i>`)}</button>`).join('')}</div>`:'');
+}
+const bindNfts=box=>box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>openNft(b.dataset.n));
+
+const sheet=$('#sheet');
+let cycle=0,reelTimers=[];
+function closeSheet(){Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];sheet.hidden=true;sheet.innerHTML=""}
+sheet.onclick=e=>{if(e.target===sheet&&!sheet.dataset.lock)closeSheet()};
+
+function openNft(id){
+  const n=nfts[id];if(!n||!ITEMS[n.type])return;
+  const it=ITEMS[n.type],bg=BGS[n.bg]||BGS[0],o=users[n.owner];
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<div class="glass sh"><div class="nft rot stage p-${n.type}" style="--c1:${bg.a};--c2:${bg.b}"><div id="live"></div></div>
+    <div class="glass card">
+      <div class="fr">${esc(it.name)}<small>Название</small></div>
+      <div class="fr">#${n.num}<small>Номер</small></div>
+      <div class="fr">${o?`@${esc(o.user)}${tick(o)}`:"Неизвестно"}<small>Владелец</small></div>
+      <div class="fr"><span class="sw2" style="background:linear-gradient(135deg,${bg.a},${bg.b})"></span>${bg.n}<small>Фон</small></div>
+      <div class="fr">${new Date(n.time).toLocaleDateString('ru')}<small>Получен</small></div>
+    </div><button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
+  sheet.hidden=false;
+  if(!Live.mount($('#live'),n.type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[n.type]||''}" alt="">`;
+  $('#shClose').onclick=closeSheet;
+}
+
+function openMarket(){renderMarket();app.classList.add('market');startCycle()}
+function closeMarket(){app.classList.remove('market');clearInterval(cycle)}
+$('#marketBack').onclick=closeMarket;
+function startCycle(){
+  clearInterval(cycle);let k=0;
+  cycle=setInterval(()=>{k++;$$('#marketPage .nft').forEach((el,i)=>{el.classList.add('swap');setTimeout(()=>{setBg(el,k*3+i*5);el.classList.remove('swap')},260)})},2800);
+}
+function renderMarket(){
+  const box=$('#marketPage');
+  box.innerHTML=`<h2 class="title">Маркет NFT</h2>
+    <div class="glass card balbox">${coin(30)}<div><b class="balv">${fmt(bal[uidNow])}</b><small>GlassCoins</small></div></div>
+    <div class="hint">Фон каждого подарка выпадает случайно при покупке. Ты получишь уникальный номер.</div>
+    <div class="grid2">${Object.entries(ITEMS).map(([t,i],k)=>`<button class="glass mcard press" data-t="${t}">${tile(t,k*4)}<b>${i.name}</b><span class="price">${coin(16)}${fmt(i.price)}</span></button>`).join('')}</div>`;
+  box.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>openBuy(b.dataset.t));
+}
+function openBuy(t){
+  const it=ITEMS[t],have=bal[uidNow]||0,lack=it.price-have;
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<div class="glass sh"><div class="nft rot stage p-${t}" id="stage" style="--c1:${BGS[0].a};--c2:${BGS[0].b}"><div id="live"></div></div>
+    <h3>${it.name}</h3><p class="hint" style="padding-top:0">${it.about}. Фон выпадет случайно.</p>
+    <button class="glass big-btn press blue" id="buyBtn" ${lack>0?'disabled':''}>${lack>0?`Не хватает ${fmt(lack)}`:`Купить за ${coin(16)} ${fmt(it.price)}`}</button>
+    <button class="glass big-btn press" id="shClose">Отмена</button></div>`;
+  sheet.hidden=false;
+  if(!Live.mount($('#live'),t))$('#live').innerHTML=`<img class="mdl" src="${SNAP[t]||''}" alt="">`;
+  let k=0;clearInterval(cycle);cycle=setInterval(()=>{k++;const s=$('#stage');if(s)setBg(s,k)},1800);
+  $('#shClose').onclick=()=>{closeSheet();startCycle()};
+  $('#buyBtn').onclick=()=>buy(t);
+}
+
+let buying=false;
+async function buy(type){
+  if(buying)return;const it=ITEMS[type];
+  if((bal[uidNow]||0)<it.price)return toast("Не хватает GlassCoins");
+  buying=true;$('#buyBtn').disabled=true;
+  try{
+    const c=await runTransaction(R(`nftCount/${type}`),v=>(v||0)+1),num=c.snapshot.val();
+    const id=fbPush(R('nfts')).key,bg=Math.floor(Math.random()*BGS.length);
+    await set(R(`nfts/${id}`),{type,num,bg,owner:uidNow,time:Date.now()});
+    const pay=await runTransaction(R(`balances/${uidNow}`),v=>(v||0)>=it.price?(v||0)-it.price:undefined);
+    if(!pay.committed){await set(R(`nfts/${id}`),null);closeSheet();return toast("Не хватает GlassCoins")}
+    reveal({type,num,bg});
+  }catch(e){closeSheet();dbErr(e)}
+  finally{buying=false}
+}
+
+function reveal({type,num,bg}){
+  Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];
+  sheet.dataset.lock="1";
+  sheet.innerHTML=`<div class="glass sh reveal"><div class="nft rot stage p-${type}" id="stage" style="--c1:#222a38;--c2:#05070b">
+      ${SNAP[type]?`<img class="mdl sil" src="${SNAP[type]}" alt="">`:''}<div id="live"></div><div class="confetti" id="conf"></div><div class="flash" id="flash"></div></div>
+    <h3 id="rTitle">Открываем подарок…</h3><div class="hint" id="rSub" style="text-align:center;padding-top:0">Подбираем фон</div>
+    <button class="glass big-btn press blue" id="rDone" hidden>Готово</button></div>`;
+  sheet.hidden=false;
+  const stage=$('#stage'),len=BGS.length,steps=22;
+  let at=0;
+  for(let k=0;k<steps;k++){
+    at+=45+380*Math.pow(k/(steps-1),3);
+    reelTimers.push(setTimeout(()=>{
+      const i=((bg-(steps-1-k))%len+len*4)%len;setBg(stage,i);$('#rSub').textContent=BGS[i].n;
+      stage.classList.remove('tick');void stage.offsetWidth;stage.classList.add('tick');
+    },at));
+  }
+  reelTimers.push(setTimeout(()=>{
+    $('#flash').classList.add('go');
+    stage.querySelector('.sil')?.remove();
+    if(!Live.mount($('#live'),type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[type]||''}" alt="">`;
+    $('#live').classList.add('pop');
+    const conf=$('#conf'),cols=['#ffd166','#ff6b9a','#6ad7ff','#8dff9a','#ffffff','#b48bff'];
+    for(let k=0;k<36;k++){const i=document.createElement('i'),a=Math.random()*6.283,d=90+Math.random()*130;
+      i.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px;--r:${Math.random()*720-360}deg;background:${cols[k%cols.length]};animation-delay:${Math.random()*.15}s`;conf.append(i)}
+    $('#rTitle').innerHTML=`${esc(ITEMS[type].name)} <span class="numtag">#${num}</span>`;
+    $('#rSub').textContent=`Фон: ${BGS[bg].n}`;
+    $('#rDone').hidden=false;sheet.dataset.lock="";
+  },at+450));
+  $('#rDone').onclick=()=>{closeSheet();closeMarket()};
 }
 
 /* ================= АДМИН-ПАНЕЛЬ ================= */
@@ -743,6 +1154,8 @@ function renderAdmin(){
     const el=document.createElement('div');el.className="glass card";
     el.innerHTML=`<div class="fr ucard">${ava(u,false)}<div class="mid"><span class="name">${nameHtml(u)}</span><p>@${esc(u.user)}</p></div></div>
       <button class="fr toggle ${u.verified?'on':''}">Верификация<span class="sw"></span></button>
+      <div class="fr">Баланс: <b class="balv" data-ub="${u.id}">${fmt(bal[u.id])}</b> ${coin(15)} GlassCoins
+      <form class="addrow coinform"><input type="number" min="1" max="1000000000" inputmode="numeric" placeholder="Сколько"><button>Добавить</button><button type="button" class="danger" data-a="sub">Списать</button></form></div>
       <div class="fr">Дополнительные юзернеймы<div class="chips">${u.extra.map((x,i)=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
       <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
     el.querySelector('.toggle').onclick=()=>set(R(`users/${u.id}/verified`),u.verified?null:true).catch(dbErr);
@@ -755,6 +1168,13 @@ function renderAdmin(){
         await update(R(''),{[`usernames/${v.toLowerCase()}`]:u.id,[`users/${u.id}/extra/${v.toLowerCase()}`]:true});
       }catch(err){dbErr(err)}
     };
+    const coinChange=async sign=>{
+      const inp=el.querySelector('.coinform input'),n=Math.floor(+inp.value);
+      if(!(n>0&&n<=1e9))return toast("Введи число от 1 до 1 000 000 000");
+      try{await runTransaction(R('balances/'+u.id),v=>Math.max(0,(v||0)+sign*n));inp.value="";toast(sign>0?`Начислено ${fmt(n)}`:`Списано ${fmt(n)}`)}catch(e){dbErr(e)}
+    };
+    el.querySelector('.coinform').onsubmit=e=>{e.preventDefault();coinChange(1)};
+    el.querySelector('[data-a=sub]').onclick=()=>coinChange(-1);
     box.append(el);
   });
 }
