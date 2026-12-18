@@ -1500,7 +1500,7 @@ function renderAdmin(){
       <div class="fr">Дополнительные юзернеймы<div class="chips">${u.extra.map((x,i)=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
       <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
     el.querySelector('[data-v]').onclick=()=>set(R(`users/${u.id}/verified`),u.verified?null:true).catch(dbErr);
-    el.querySelector('[data-pr]').onclick=()=>update(R(''),{[`users/${u.id}/premium`]:u.premium?null:true,[`users/${u.id}/pbg`]:u.premium?null:u.pbg??null}).catch(dbErr);
+    el.querySelector('[data-pr]').onclick=()=>set(R(`users/${u.id}/premium`),u.premium?null:true).catch(dbErr);
     el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>update(R(''),{[`usernames/${b.dataset.x.toLowerCase()}`]:null,[`users/${u.id}/extra/${b.dataset.x.toLowerCase()}`]:null}).catch(dbErr));
     el.querySelector('form').onsubmit=async e=>{
       e.preventDefault();const v=e.target.querySelector('input').value.trim(),er=fmtError(v);
