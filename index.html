@@ -229,6 +229,12 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 .confetti{position:absolute;inset:0;z-index:5;pointer-events:none}
 .confetti i{position:absolute;left:50%;top:50%;width:8px;height:13px;border-radius:2px;animation:fly 1.5s cubic-bezier(.15,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.pinb{position:absolute;z-index:2;top:6px;left:7px;color:#fff;filter:drop-shadow(0 1px 3px #0009)}
+.pinb svg.i{width:14px;height:14px}
+.seg{display:flex;gap:6px;padding:4px;border-radius:20px;margin-bottom:8px}
+.seg button{flex:1;padding:8px 0;border-radius:16px;font-size:14px;transition:background .25s}
+.seg button.cur{background:linear-gradient(135deg,#3b9fdcaa,#2470a8aa);box-shadow:inset 1px 1px 1px #fff6}
+.gift{margin-bottom:8px}.gift .search{margin:0 0 4px}
 .coinform input{min-width:0}
 .coinform button{white-space:nowrap}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
@@ -461,7 +467,7 @@ async function boot(id){
 }
 function teardown(){
   subs.forEach(f=>f());subs=[];unwatchChat();stopAudio();stopRec(false);
-  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};bal={};balAll=false;cur=null;editing=false;closeSheet();
+  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};seenNfts=null;bal={};balAll=false;cur=null;editing=false;closeSheet();
   mt={pins:{},muted:{},size:16,anim:true};app.className="phone";app.style.removeProperty('--fs');
 }
 function onUsers(){if(tab===0&&uidNow)renderList();if(cur)drawWho();if(app.classList.contains('admin'))renderAdmin()}
@@ -981,7 +987,7 @@ const GL=(()=>{
 
 /* ================= КАТАЛОГ NFT ================= */
 const ITEMS={
-  plush:{name:"Плюш Глассик",price:5000,about:"Мягкий плюшевый зайка в синем шарфе"},
+  plush:{name:"Плюш Глассик",price:50000,about:"Мягкий плюшевый зайка в синем шарфе"},
   cap:{name:"Кепка",price:2500,about:"Бейсболка с золотым значком"},
   cigar:{name:"Сигара",price:10000,about:"Выдержанная сигара с тлеющим кончиком"},
   cake:{name:"Торт",price:1500,about:"Праздничный торт со свечой и вишней"}
@@ -1034,11 +1040,17 @@ const Live={raf:0,yaw:.55,drag:null,
 
 /* ================= БАЛАНС, ПРОФИЛЬ, МАРКЕТ ================= */
 function refreshBal(){$$('.balv').forEach(e=>{e.textContent=fmt(bal[e.dataset.ub||uidNow])})}
-function onNfts(){if(uidNow&&tab===2&&!editing&&!app.classList.contains('info'))renderProfile()}
-const nftsOf=id=>Object.entries(nfts).map(([k,n])=>({id:k,...n})).filter(n=>n.owner===id&&ITEMS[n.type]&&BGS[n.bg]).sort((a,b)=>b.time-a.time);
+let seenNfts=null;
+function onNfts(){
+  if(uidNow){
+    if(seenNfts){for(const[k,n]of Object.entries(nfts))if(!seenNfts.has(k)&&n.owner===uidNow&&n.from&&n.from!==uidNow&&ITEMS[n.type])toast(`Тебе подарили «${ITEMS[n.type].name}» от @${users[n.from]?.user||'друга'}`)}
+    seenNfts=new Set(Object.keys(nfts));
+  }
+  if(uidNow&&tab===2&&!editing&&!app.classList.contains('info'))renderProfile()}
+const nftsOf=id=>Object.entries(nfts).map(([k,n])=>({id:k,...n})).filter(n=>n.owner===id&&ITEMS[n.type]&&BGS[n.bg]).sort((a,b)=>(b.pinned||0)-(a.pinned||0)||b.time-a.time);
 function nftGrid(id){
   const l=nftsOf(id);
-  return`<div class="sec">Подарки <span>${l.length||"пока нет"}</span></div>`+(l.length?`<div class="ngrid">${l.map(n=>`<button class="nftbtn press" data-n="${n.id}" aria-label="${ITEMS[n.type].name} №${n.num}">${tile(n.type,n.bg,`<i class="num">#${n.num}</i>`)}</button>`).join('')}</div>`:'');
+  return`<div class="sec">Подарки <span>${l.length||"пока нет"}</span></div>`+(l.length?`<div class="ngrid">${l.map(n=>`<button class="nftbtn press" data-n="${n.id}" aria-label="${ITEMS[n.type].name} №${n.num}">${tile(n.type,n.bg,`<i class="num">#${n.num}</i>${n.pinned?`<i class="pinb">${icon('pin')}</i>`:''}`)}</button>`).join('')}</div>`:'');
 }
 const bindNfts=box=>box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>openNft(b.dataset.n));
 
@@ -1057,11 +1069,16 @@ function openNft(id){
       <div class="fr">#${n.num}<small>Номер</small></div>
       <div class="fr">${o?`@${esc(o.user)}${tick(o)}`:"Неизвестно"}<small>Владелец</small></div>
       <div class="fr"><span class="sw2" style="background:linear-gradient(135deg,${bg.a},${bg.b})"></span>${bg.n}<small>Фон</small></div>
+      ${n.from&&n.from!==n.owner&&users[n.from]?`<div class="fr">@${esc(users[n.from].user)}${tick(users[n.from])}<small>Подарил</small></div>`:''}
       <div class="fr">${new Date(n.time).toLocaleDateString('ru')}<small>Получен</small></div>
-    </div><button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
+    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
   sheet.hidden=false;
   if(!Live.mount($('#live'),n.type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[n.type]||''}" alt="">`;
   $('#shClose').onclick=closeSheet;
+  $('#pinNft')?.addEventListener('click',()=>{
+    if(!n.pinned&&nftsOf(uidNow).filter(x=>x.pinned).length>=6)return toast("Можно закрепить не больше 6");
+    set(R(`nfts/${id}/pinned`),n.pinned?null:Date.now()).then(()=>{toast(n.pinned?"Откреплено":"Закреплено в профиле");closeSheet()}).catch(dbErr);
+  });
 }
 
 function openMarket(){renderMarket();app.classList.add('market');startCycle()}
@@ -1084,32 +1101,47 @@ function openBuy(t){
   sheet.dataset.lock="";
   sheet.innerHTML=`<div class="glass sh"><div class="nft rot stage p-${t}" id="stage" style="--c1:${BGS[0].a};--c2:${BGS[0].b}"><div id="live"></div></div>
     <h3>${it.name}</h3><p class="hint" style="padding-top:0">${it.about}. Фон выпадет случайно.</p>
+    <div class="glass seg" id="seg"><button class="cur" data-m="me">Себе</button><button data-m="friend">Другу</button></div>
+    <div class="gift" id="gift" hidden><label class="glass search"><input id="giftTo" placeholder="@юзернейм друга целиком" autocapitalize="off" autocomplete="off"></label><small class="hint" id="giftState" style="padding:2px 10px"></small></div>
     <button class="glass big-btn press blue" id="buyBtn" ${lack>0?'disabled':''}>${lack>0?`Не хватает ${fmt(lack)}`:`Купить за ${coin(16)} ${fmt(it.price)}`}</button>
     <button class="glass big-btn press" id="shClose">Отмена</button></div>`;
   sheet.hidden=false;
   if(!Live.mount($('#live'),t))$('#live').innerHTML=`<img class="mdl" src="${SNAP[t]||''}" alt="">`;
   let k=0;clearInterval(cycle);cycle=setInterval(()=>{k++;const s=$('#stage');if(s)setBg(s,k)},1800);
   $('#shClose').onclick=()=>{closeSheet();startCycle()};
-  $('#buyBtn').onclick=()=>buy(t);
+  let to=uidNow;
+  const sync=()=>{
+    const friend=$('#seg .cur').dataset.m==="friend",v=$('#giftTo').value.trim().replace(/^@/,'').toLowerCase(),st=$('#giftState');
+    $('#gift').hidden=!friend;to=null;
+    if(!friend)to=uidNow;
+    else if(v){const u=Object.values(users).find(x=>x.id!==uidNow&&[x.user,...x.extra].some(y=>y.toLowerCase()===v));
+      if(u){to=u.id;st.innerHTML=`Получатель: ${esc(u.name)}${tick(u)}`;st.className="hint ok"}else{st.textContent="Пользователь не найден";st.className="hint bad"}}
+    else{st.textContent="Напиши юзернейм друга полностью";st.className="hint"}
+    $('#buyBtn').disabled=lack>0||!to;
+    if(lack<=0)$('#buyBtn').innerHTML=friend?`Подарить за ${coin(16)} ${fmt(it.price)}`:`Купить за ${coin(16)} ${fmt(it.price)}`;
+  };
+  $$('#seg button').forEach(b=>b.onclick=()=>{$$('#seg button').forEach(x=>x.classList.toggle('cur',x===b));sync()});
+  $('#giftTo').oninput=sync;
+  $('#buyBtn').onclick=()=>buy(t,to);
 }
 
 let buying=false;
-async function buy(type){
-  if(buying)return;const it=ITEMS[type];
+async function buy(type,to){
+  if(buying||!to)return;const it=ITEMS[type];
   if((bal[uidNow]||0)<it.price)return toast("Не хватает GlassCoins");
   buying=true;$('#buyBtn').disabled=true;
   try{
     const c=await runTransaction(R(`nftCount/${type}`),v=>(v||0)+1),num=c.snapshot.val();
     const id=fbPush(R('nfts')).key,bg=Math.floor(Math.random()*BGS.length);
-    await set(R(`nfts/${id}`),{type,num,bg,owner:uidNow,time:Date.now()});
+    await set(R(`nfts/${id}`),{type,num,bg,owner:to,from:uidNow,time:Date.now()});
     const pay=await runTransaction(R(`balances/${uidNow}`),v=>(v||0)>=it.price?(v||0)-it.price:undefined);
     if(!pay.committed){await set(R(`nfts/${id}`),null);closeSheet();return toast("Не хватает GlassCoins")}
-    reveal({type,num,bg});
+    reveal({type,num,bg,to});
   }catch(e){closeSheet();dbErr(e)}
   finally{buying=false}
 }
 
-function reveal({type,num,bg}){
+function reveal({type,num,bg,to}){
   Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];
   sheet.dataset.lock="1";
   sheet.innerHTML=`<div class="glass sh reveal"><div class="nft rot stage p-${type}" id="stage" style="--c1:#222a38;--c2:#05070b">
@@ -1123,7 +1155,7 @@ function reveal({type,num,bg}){
     at+=45+380*Math.pow(k/(steps-1),3);
     reelTimers.push(setTimeout(()=>{
       const i=((bg-(steps-1-k))%len+len*4)%len;setBg(stage,i);$('#rSub').textContent=BGS[i].n;
-      stage.classList.remove('tick');void stage.offsetWidth;stage.classList.add('tick');
+      stage.classList.remove('flick');void stage.offsetWidth;stage.classList.add('flick');
     },at));
   }
   reelTimers.push(setTimeout(()=>{
@@ -1135,7 +1167,7 @@ function reveal({type,num,bg}){
     for(let k=0;k<36;k++){const i=document.createElement('i'),a=Math.random()*6.283,d=90+Math.random()*130;
       i.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px;--r:${Math.random()*720-360}deg;background:${cols[k%cols.length]};animation-delay:${Math.random()*.15}s`;conf.append(i)}
     $('#rTitle').innerHTML=`${esc(ITEMS[type].name)} <span class="numtag">#${num}</span>`;
-    $('#rSub').textContent=`Фон: ${BGS[bg].n}`;
+    $('#rSub').textContent=`Фон: ${BGS[bg].n}`+(to!==uidNow?` · для @${users[to]?.user||'друга'}`:'');
     $('#rDone').hidden=false;sheet.dataset.lock="";
   },at+450));
   $('#rDone').onclick=()=>{closeSheet();closeMarket()};
