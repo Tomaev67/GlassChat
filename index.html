@@ -71,7 +71,6 @@ h1{font-size:18px}
 #room,#info,#admin{transform:translateX(105%)}
 #room{z-index:5}#info{z-index:6}#admin{z-index:7}
 .open #room,.info #info,.admin #admin{transform:none}
-.open #main{transform:translateX(-28%);filter:brightness(.5)}
 
 /* чат */
 #room .top .row{align-items:center}
@@ -237,6 +236,40 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 .gift{margin-bottom:8px}.gift .search{margin:0 0 4px}
 .coinform input{min-width:0}
 .coinform button{white-space:nowrap}
+
+.open #main,.chopen #main{transform:translateX(-28%);filter:brightness(.5)}
+#chan{transform:translateX(105%);z-index:5}.chopen #chan{transform:none}
+#posts{padding:92px 12px 100px;display:flex;flex-direction:column;gap:10px}
+#posts>:first-child{margin-top:auto}
+.post{align-self:flex-start;width:min(92%,340px);border-radius:22px 22px 22px 8px;padding:8px;flex:none;user-select:text;-webkit-user-select:text;animation:none}
+.post.new{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.post img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-bottom:6px;cursor:zoom-in}
+.ptext{padding:4px 6px;font-size:var(--fs);line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.pfoot{display:flex;justify-content:flex-end;padding:2px 8px 4px}
+.pmeta{display:flex;align-items:center;gap:5px;font-size:11px;color:#ffffffa0}
+.pmeta svg.i{width:13px;height:13px}
+.pcm{display:flex;align-items:center;gap:8px;width:100%;border-top:1px solid #ffffff1a;padding:8px 8px 4px;color:#63bdf5;font-size:14px}
+.pcm svg.i{width:17px;height:17px}
+#chBar{position:absolute;z-index:3;left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom))}
+.chtag{display:inline-flex;color:#63bdf5;margin-right:2px}.chtag svg.i{width:14px;height:14px}
+.dotb{min-width:10px!important;width:10px;height:10px;padding:0!important;border-radius:50%!important}
+.cm #cmList{max-height:42vh;overflow-y:auto;scrollbar-width:none;margin-bottom:8px}
+.cmt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;animation:rise .3s both}
+.cmt .ava{width:34px;height:34px;font-size:14px}
+.cmb{flex:1;min-width:0}.cmb .name small{color:#ffffff70;font-weight:400;margin-left:6px}
+.cmb p{font-size:14px;line-height:1.35;overflow-wrap:anywhere;margin-top:2px;white-space:pre-wrap}
+.cmx{padding:4px;color:#ffffff70}.cmx svg.i{width:16px;height:16px}
+.pstar{display:inline-flex;width:1.05em;height:1.05em;flex:none;cursor:pointer;perspective:60px;vertical-align:-.1em}
+.pstar svg{width:100%;height:100%;animation:starspin 2.6s linear infinite;filter:drop-shadow(0 0 3px #ffc83d99)}
+@keyframes starspin{to{transform:rotateY(360deg)}}
+.ptip{position:absolute;z-index:20;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap;transform:translateX(-50%);pointer-events:none}
+.ptip.show{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.ptip svg{width:16px;height:16px}
+.swatch{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffffff55;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.swatch.cur{box-shadow:0 0 0 2.5px #63bdf5,inset 0 0 0 1.5px #ffffff55;transform:scale(1.1)}
+.swatch.none{background:#000;position:relative}.swatch.none::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#ff6b78;transform:rotate(-45deg)}
+.pbgs{gap:10px!important}
+.achan{margin-top:14px;font-size:18px}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -319,12 +352,20 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
   <div class="scroll page" id="marketPage"></div>
   <header class="top"><button class="glass round press" id="marketBack" data-ic="back" aria-label="Назад из маркета"></button></header>
 </section>
+<section class="screen" id="chan">
+  <div class="scroll" id="posts"></div>
+  <header class="top"><div class="row"><button class="glass round press" id="chBack" data-ic="back" aria-label="Назад из канала"></button><button class="glass who press" id="chWho" aria-label="О канале"></button></div></header>
+  <div id="chBar"></div>
+</section>
+<div class="glass ptip" id="ptip" hidden><svg viewBox="0 0 24 24"><path fill="#ffc83d" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round" d="M12 2.3l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 16.9 6.1 20.1l1.3-6.5L2.6 9.1l6.5-.8z"/></svg>Glass Premium</div>
 <div class="overlay sheetwrap" id="sheet" hidden></div>
 <div class="overlay" id="menu" hidden></div>
 <div class="overlay" id="viewer" hidden></div>
 <div class="glass toast" id="toast"></div>
 <input type="file" id="photoIn" accept="image/*" hidden>
 <input type="file" id="avaIn" accept="image/*" hidden>
+<input type="file" id="chPhotoIn" accept="image/*" hidden>
+<input type="file" id="chAvaIn" accept="image/*" hidden>
 <input type="file" id="audioIn" accept="audio/*" hidden>
 </main>
 
@@ -356,6 +397,7 @@ const P={
  trash:"M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13",play:"M8 5l11 7-11 7z",pause:"M8 5v14M16 5v14",
  pin:"M9 3h6l-1 6 4 4H6l4-4zM12 13v8",reply:"M9 7l-5 5 5 5M4 12h9a7 7 0 017 7",heart:"M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z",
  copy:"M8 8h12v12H8zM4 16V4h12",bell:"M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"};
+P.mega="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15 8.5a4.5 4.5 0 010 7M18 5.5a9 9 0 010 13";P.eye="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z";
 const icon=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 $$('[data-ic]').forEach(e=>e.innerHTML=icon(e.dataset.ic));
 const TICK=`<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Подтверждён"><path fill="#3aa8ff" d="M12 1l2.7 2.3 3.5-.2.9 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.9 3.4-3.5-.2L12 23l-2.7-2.9-3.5.2-.9-3.4-3-1.9 1.3-3.3-1.3-3.3 3-1.9.9-3.4 3.5.2z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.3l3 3 6-6.3"/></svg>`;
@@ -368,7 +410,7 @@ function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');cl
 
 /* ================= СОСТОЯНИЕ (приходит из Firebase) ================= */
 const COLORS=["#ff8a65,#d6417b","#4facfe,#2458c7","#43e0a0,#13806f","#a18cd1,#6a47b8","#ffd26f,#e0782f","#8ea3b8,#465a70","#5ac8fa,#2f6fd6"];
-let uidNow=null,users={},ucs={},mt={pins:{},muted:{},size:16,anim:true},presence={},isAdmin=false,nfts={},bal={},balAll=false;
+let uidNow=null,users={},ucs={},mt={pins:{},muted:{},size:16,anim:true},presence={},isAdmin=false,nfts={},bal={},balAll=false,channels={},userSubs={};
 let subs=[],chatSubs=[],registering=false,listAnim=true;
 const me=()=>users[uidNow];
 const normUser=(id,v)=>({id,name:"",user:"",bio:"",avatar:"",verified:false,...v,extra:Object.keys(v.extra||{}),color:COLORS[Math.floor(parseInt(hash(id),36))%COLORS.length]});
@@ -380,7 +422,7 @@ const fmtError=n=>!/^[a-z0-9]+$/i.test(n)?"Только английские б�
 const taken=async(n,mine)=>{const s=await get(R('usernames/'+n.toLowerCase()));return s.exists()&&s.val()!==mine};
 
 const tick=u=>u.verified?TICK:"";
-const nameHtml=u=>`<span>${esc(u.name)}</span>${tick(u)}`;
+const nameHtml=u=>`<span>${esc(u.name)}</span>${tick(u)}${star(u)}`;
 const isOnline=u=>u.id===uidNow||presence[u.id]?.online===true;
 const status=u=>isOnline(u)?"в сети":presence[u.id]?.t?`был(а) в ${clock(presence[u.id].t)}`:"был(а) давно";
 const ava=(u,dot=true)=>`<span class="ava ${dot&&isOnline(u)?'on':''}" style="background:linear-gradient(135deg,${u.color})">${esc([...u.name.trim()][0]||"?")}${u.avatar?`<img src="${u.avatar}" alt="">`:''}</span>`;
@@ -457,7 +499,9 @@ async function boot(id){
   wait('balances/'+id,s=>{bal[id]=s.val()||0;refreshBal()});
   wait('nfts',s=>{nfts=s.val()||{};onNfts()});
   wait('userChats/'+id,s=>{ucs=s.val()||{};if(tab===0)renderList()});
-  wait('userMeta/'+id,s=>{const v=s.val()||{};mt={pins:{},muted:{},size:16,anim:true,...v};applyPrefs();if(tab===0)renderList()});
+  wait('userSubs/'+id,s=>{userSubs=s.val()||{};if(tab===0)renderList()});
+  wait('channels',s=>{const prev=channels;channels={};s.forEach(c=>{channels[c.key]=normCh(c.key,c.val())});notifyCh(prev);onChannels()});
+  wait('userMeta/'+id,s=>{const v=s.val()||{};mt={pins:{},muted:{},chMuted:{},size:16,anim:true,...v};applyPrefs();if(tab===0)renderList()}).then(()=>autoSub());
   wait('presence',s=>{presence=s.val()||{};if(tab===0)renderList();drawWho()});
   subs.push(onValue(R('.info/connected'),s=>{
     if(!s.val())return;const p=R('presence/'+id);
@@ -467,15 +511,17 @@ async function boot(id){
 }
 function teardown(){
   subs.forEach(f=>f());subs=[];unwatchChat();stopAudio();stopRec(false);
-  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};seenNfts=null;bal={};balAll=false;cur=null;editing=false;closeSheet();
+  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};seenNfts=null;bal={};balAll=false;channels={};userSubs={};chUnwatch();curCh=null;infoCh=null;cur=null;editing=false;closeSheet();
   mt={pins:{},muted:{},size:16,anim:true};app.className="phone";app.style.removeProperty('--fs');
 }
 function onUsers(){if(tab===0&&uidNow)renderList();if(cur)drawWho();if(app.classList.contains('admin'))renderAdmin()}
 
 /* ================= СПИСОК ЧАТОВ ================= */
-function myChats(){
-  return Object.keys(ucs).filter(k=>users[ucs[k].other])
-    .sort((a,b)=>(!!mt.pins[b]-!!mt.pins[a])||(ucs[b].last?.time||0)-(ucs[a].last?.time||0));
+function myChats(){return Object.keys(ucs).filter(k=>users[ucs[k].other])}
+function rows(){
+  const out=myChats().map(k=>({t:'c',k,ts:ucs[k].last?.time||0,pin:!!mt.pins[k]}));
+  for(const id of Object.keys(userSubs))if(channels[id])out.push({t:'h',k:id,ts:channels[id].last?.time||channels[id].createdAt||0,pin:!!mt.pins[id]});
+  return out.sort((a,b)=>(b.pin-a.pin)||b.ts-a.ts);
 }
 function chatRow(u,k,i){
   const c=ucs[k],last=c?.last,n=c?.unread,pinned=!!mt.pins[k];
@@ -486,19 +532,30 @@ function chatRow(u,k,i){
   hold(b,()=>c&&chatMenu(k),()=>openChat(u.id));
   return b;
 }
+function chanRow(c,i){
+  const last=c.last,pinned=!!mt.pins[c.id],b=document.createElement('button');
+  b.className="chat"+(pinned?" pinned":"");
+  if(listAnim)b.style.animationDelay=i*40+"ms";else b.style.animation="none";
+  b.innerHTML=`${ava(c,false)}<span class="mid"><span class="name"><span class="chtag">${mega()}</span>${nameHtml(c)}</span><p>${esc(last?preview(last):(subscribed(c.id)?'Постов пока нет':subsWord(c.subs.length)))}</p></span>
+    <span class="meta">${last?clock(last.time):''}${pinned?icon('pin'):''}${chUnread(c)?'<em class="badge dotb"></em>':''}</span>`;
+  hold(b,()=>subscribed(c.id)&&chanMenu(c.id),()=>openChannel(c.id));
+  return b;
+}
 function renderList(){
   if(!uidNow)return;
   const q=$('#q').value.trim().toLowerCase(),box=$('#chats');box.innerHTML="";
-  let list=myChats();
-  if(q)list=list.filter(k=>matches(users[ucs[k].other],q));
-  list.forEach((k,i)=>box.append(chatRow(users[ucs[k].other],k,i)));
+  let list=rows();
+  if(q)list=list.filter(x=>x.t==='c'?matches(users[ucs[x.k].other],q):matches(channels[x.k],q));
+  list.forEach((x,i)=>box.append(x.t==='c'?chatRow(users[ucs[x.k].other],x.k,i):chanRow(channels[x.k],i)));
   if(q){
-    const shown=new Set(list.map(k=>ucs[k].other));
-    const full=q.replace(/^@/,'');
-    const people=Object.values(users).filter(u=>u.id!==uidNow&&!shown.has(u.id)&&[u.user,...u.extra].some(x=>x.toLowerCase()===full));
-    if(people.length){box.insertAdjacentHTML('beforeend','<div class="hint">Люди</div>');people.forEach((u,i)=>box.append(chatRow(u,keyOf(uidNow,u.id),i)))}
-    if(!people.length&&!list.length)box.innerHTML='<div class="empty">Никого не нашлось.<br>Напиши юзернейм полностью.</div>';
-  }else if(!list.length)box.innerHTML='<div class="empty">Здесь пока пусто.<br>Найди человека через поиск: напиши его @юзернейм полностью.</div>';
+    const shownU=new Set(list.filter(x=>x.t==='c').map(x=>ucs[x.k].other)),shownC=new Set(list.filter(x=>x.t==='h').map(x=>x.k));
+    const full=q.replace(/^@/,''),exact=u=>[u.user,...u.extra].some(x=>x.toLowerCase()===full);
+    const people=Object.values(users).filter(u=>u.id!==uidNow&&!shownU.has(u.id)&&exact(u));
+    const chans=Object.values(channels).filter(c=>!shownC.has(c.id)&&exact(c));
+    if(people.length||chans.length){box.insertAdjacentHTML('beforeend','<div class="hint">Найдено</div>');
+      people.forEach((u,i)=>box.append(chatRow(u,keyOf(uidNow,u.id),i)));chans.forEach((c,i)=>box.append(chanRow(c,i)))}
+    if(!people.length&&!chans.length&&!list.length)box.innerHTML='<div class="empty">Никого не нашлось.<br>Напиши юзернейм полностью.</div>';
+  }else if(!list.length)box.innerHTML='<div class="empty">Здесь пока пусто.<br>Найди человека или канал: напиши @юзернейм полностью.</div>';
   listAnim=false;
 }
 /* секретная команда хранится только в виде хеша; доступ к панели ещё и проверяется правилами базы */
@@ -508,7 +565,7 @@ $('#q').oninput=()=>{
   listAnim=true;renderList();
 };
 $('#q').onfocus=()=>{if(!$('#q').value)toast("Чтобы найти человека, напиши его @юзернейм полностью")};
-$('#newChat').onclick=()=>$('#q').focus();
+$('#newChat').onclick=()=>menu([['chat',"Найти человека или канал",()=>$('#q').focus()],['mega',"Создать канал",openCreateChannel]]);
 
 function hold(el,long,tap){
   let t,fired=false,x,y;
@@ -529,12 +586,16 @@ function chatMenu(k){
   const pinned=!!mt.pins[k];
   menu([
     ['pin',pinned?"Открепить чат":"Закрепить чат",()=>set(R(`userMeta/${uidNow}/pins/${k}`),pinned?null:true).catch(dbErr)],
-    ['trash',"Удалить чат",async()=>{
-      if(!confirm("Удалить переписку у обоих собеседников?"))return;
+    ['trash',"Удалить чат у обоих",()=>menu([['trash',"Точно удалить?",async()=>{
       const o=otherId(k);
       try{await update(R(''),{[`chats/${k}`]:null,[`userChats/${uidNow}/${k}`]:null,[`userChats/${o}/${k}`]:null,[`userMeta/${uidNow}/pins/${k}`]:null})}catch(e){dbErr(e)}
-    },"danger"]
+    },"danger"],['close',"Отмена",()=>{}]]),"danger"]
   ]);
+}
+function chanMenu(id){
+  const pinned=!!mt.pins[id];
+  menu([['pin',pinned?"Открепить":"Закрепить",()=>set(R(`userMeta/${uidNow}/pins/${id}`),pinned?null:true).catch(dbErr)],
+    ['close',"Отписаться",()=>leave(id),"danger"]]);
 }
 
 /* ================= ПЕРЕПИСКА ================= */
@@ -743,6 +804,7 @@ function openProfile(id){
   box.querySelectorAll('.media img').forEach(i=>i.onclick=()=>view(i.src));
   box.querySelector('#toChat').onclick=()=>app.classList.remove('info');
   box.querySelector('#mute').onclick=e=>{const v=!mt.muted[id];mt.muted[id]=v;set(R(`userMeta/${uidNow}/muted/${id}`),v||null).catch(dbErr);e.currentTarget.querySelector('span').textContent=v?'Вкл. звук':'Без звука'};
+  box.className="scroll page";box.style.background=pbgCss(u);
   zoom(box);box.scrollTop=0;app.classList.add('info');
 }
 $('#infoBack').onclick=()=>app.classList.remove('info');
@@ -755,7 +817,9 @@ function renderProfile(){
     `<div class="acts"><button class="glass press" id="setAva">${icon('clip')}Выбрать фото</button>${u.avatar?`<button class="glass press danger" id="delAva">${icon('trash')}Убрать фото</button>`:''}<button class="glass press" id="editBtn">${icon('edit')}${editing?'Готово':'Изменить'}</button></div>`+
     (editing?`<div class="glass card">${field('name','Имя',40)}${field('user','Имя пользователя',32)}${field('bio','О себе',70)}</div>`
     :`<div class="glass card"><div class="fr">@${esc(u.user)}${also(u)}<small>Имя пользователя</small></div><div class="fr">${esc(u.bio||"Пока ничего")}<small>О себе</small></div></div>`);
-  if(!editing){box.insertAdjacentHTML('beforeend',nftGrid(uidNow));bindNfts(box)}
+  box.style.background=pbgCss(u);
+  if(!editing){box.insertAdjacentHTML('beforeend',premiumPicker(u)+nftGrid(uidNow));bindNfts(box);
+    box.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;set(R(`users/${uidNow}/pbg`),i<0?null:i).then(()=>renderProfile()).catch(dbErr)})}
   box.querySelector('#setAva').onclick=()=>$('#avaIn').click();
   box.querySelector('#delAva')?.addEventListener('click',()=>set(R(`users/${uidNow}/avatar`),"").then(()=>{renderProfile()}).catch(dbErr));
   box.querySelector('#editBtn').onclick=async()=>{
@@ -1056,7 +1120,7 @@ const bindNfts=box=>box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>op
 
 const sheet=$('#sheet');
 let cycle=0,reelTimers=[];
-function closeSheet(){Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];sheet.hidden=true;sheet.innerHTML=""}
+function closeSheet(){Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];sheet.hidden=true;sheet.innerHTML="";cmPid=null}
 sheet.onclick=e=>{if(e.target===sheet&&!sheet.dataset.lock)closeSheet()};
 
 function openNft(id){
@@ -1071,10 +1135,16 @@ function openNft(id){
       <div class="fr"><span class="sw2" style="background:linear-gradient(135deg,${bg.a},${bg.b})"></span>${bg.n}<small>Фон</small></div>
       ${n.from&&n.from!==n.owner&&users[n.from]?`<div class="fr">@${esc(users[n.from].user)}${tick(users[n.from])}<small>Подарил</small></div>`:''}
       <div class="fr">${new Date(n.time).toLocaleDateString('ru')}<small>Получен</small></div>
-    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
+    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="sellNft">Продать за ${coin(16)} ${fmt(sellPrice(n.type))}</button><button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
   sheet.hidden=false;
   if(!Live.mount($('#live'),n.type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[n.type]||''}" alt="">`;
   $('#shClose').onclick=closeSheet;
+  $('#sellNft')?.addEventListener('click',e=>{
+    const b=e.currentTarget;
+    if(b.dataset.arm){clearTimeout(b._t);return sell(id)}
+    b.dataset.arm="1";b.classList.add('danger');b.innerHTML=`Нажми ещё раз: продать за ${coin(16)} ${fmt(sellPrice(n.type))}`;
+    b._t=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('danger');b.innerHTML=`Продать за ${coin(16)} ${fmt(sellPrice(n.type))}`},4000);
+  });
   $('#pinNft')?.addEventListener('click',()=>{
     if(!n.pinned&&nftsOf(uidNow).filter(x=>x.pinned).length>=6)return toast("Можно закрепить не больше 6");
     set(R(`nfts/${id}/pinned`),n.pinned?null:Date.now()).then(()=>{toast(n.pinned?"Откреплено":"Закреплено в профиле");closeSheet()}).catch(dbErr);
@@ -1173,6 +1243,244 @@ function reveal({type,num,bg,to}){
   $('#rDone').onclick=()=>{closeSheet();closeMarket()};
 }
 
+
+/* ================= PREMIUM ================= */
+const PBGS=[{n:"Лаймовый",a:"#8fd12a",b:"#33520e"},{n:"Серый",a:"#98a2ae",b:"#323942"},{n:"Розовый",a:"#f39bc0",b:"#4d1432"},{n:"Графитовый",a:"#59636f",b:"#0d1015"}];
+const pbgCss=u=>u&&u.premium&&PBGS[u.pbg]?`linear-gradient(180deg,${PBGS[u.pbg].a},${PBGS[u.pbg].b} 340px,#000 620px)`:'';
+function star(u){
+  return u&&u.premium?`<span class="pstar" role="button" aria-label="Glass Premium"><svg viewBox="0 0 24 24"><path fill="#ffc83d" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round" d="M12 2.3l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 16.9 6.1 20.1l1.3-6.5L2.6 9.1l6.5-.8z"/><path fill="#fff6c9" opacity=".7" d="M12 5l1.5 3.4-3 .3z"/></svg></span>`:'';
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest?.('.pstar'),tip=$('#ptip');
+  if(!s){tip.hidden=true;return}
+  e.stopPropagation();e.preventDefault();
+  const r=s.getBoundingClientRect(),a=app.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(r.left-a.left+r.width/2,70),a.width-70)+'px';tip.style.top=(r.bottom-a.top+8)+'px';
+  tip.hidden=false;tip.classList.remove('show');void tip.offsetWidth;tip.classList.add('show');
+  clearTimeout(tip.t);tip.t=setTimeout(()=>tip.hidden=true,2200);
+},true);
+function premiumPicker(u){
+  if(!u.premium)return'';
+  return`<div class="glass card"><div class="fr">Фон профиля<div class="chips pbgs">
+    <button class="swatch none ${u.pbg==null?'cur':''}" data-p="-1" aria-label="Без фона"></button>
+    ${PBGS.map((p,i)=>`<button class="swatch ${u.pbg===i?'cur':''}" data-p="${i}" style="background:linear-gradient(135deg,${p.a},${p.b})" aria-label="${p.n}"></button>`).join('')}
+  </div><small>Glass Premium · виден всем</small></div></div>`;
+}
+
+/* ================= КАНАЛЫ ================= */
+const pl=(n,f)=>{const m=n%100,d=n%10;return n+' '+(m>10&&m<20?f[2]:d===1?f[0]:d>1&&d<5?f[1]:f[2])};
+const subsWord=n=>pl(n,['подписчик','подписчика','подписчиков']);
+const normCh=(id,v)=>({id,name:"",user:"",bio:"",avatar:"",verified:false,...v,extra:Object.keys(v.extra||{}),subs:Object.keys(v.subs||{}),color:COLORS[Math.floor(parseInt(hash(id),36))%COLORS.length],ch:true});
+const chMuted=id=>!!mt.chMuted?.[id];
+const subscribed=id=>userSubs[id]!==undefined;
+const chUnread=c=>subscribed(c.id)&&c.owner!==uidNow&&c.last&&c.last.time>(userSubs[c.id]||0);
+const mega=()=>icon('mega');
+
+function notifyCh(prev){
+  for(const c of Object.values(channels)){
+    const p=prev[c.id];
+    if(p&&c.last&&(p.last?.time||0)<c.last.time&&c.owner!==uidNow&&subscribed(c.id)&&!chMuted(c.id)&&curCh!==c.id)toast(`${c.name}: ${preview(c.last)}`);
+  }
+}
+function onChannels(){
+  if(!uidNow)return;
+  if(tab===0)renderList();
+  if(curCh){if(!channels[curCh]){closeChannel();return}drawChWho();drawChBar()}
+  if(app.classList.contains('info')&&infoCh&&!chEditing)openChannelInfo(infoCh,true);
+  if(app.classList.contains('admin'))renderAdmin();
+}
+async function autoSub(){
+  if(mt.autoSub||!uidNow)return;
+  try{
+    const cid=(await get(R('usernames/glassoficial'))).val();
+    if(cid&&String(cid).startsWith('-'))await update(R(''),{[`channels/${cid}/subs/${uidNow}`]:true,[`userSubs/${uidNow}/${cid}`]:Date.now(),[`userMeta/${uidNow}/autoSub`]:true});
+  }catch(e){console.warn(e)}
+}
+const join=cid=>update(R(''),{[`channels/${cid}/subs/${uidNow}`]:true,[`userSubs/${uidNow}/${cid}`]:Date.now()}).catch(dbErr);
+const leave=cid=>update(R(''),{[`channels/${cid}/subs/${uidNow}`]:null,[`userSubs/${uidNow}/${cid}`]:null,[`userMeta/${uidNow}/pins/${cid}`]:null}).catch(dbErr);
+
+/* создание канала */
+function openCreateChannel(){
+  const mine=Object.values(channels).filter(c=>c.owner===uidNow).length;
+  if(mine>=5)return toast("Можно создать до 5 каналов");
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<form class="glass sh" id="chForm" autocomplete="off"><h3>Новый канал</h3>
+    <div class="glass card"><label class="fr"><input id="cName" placeholder="Название" maxlength="40"></label>
+    <label class="fr"><input id="cUser" placeholder="Юзернейм канала" maxlength="32" autocapitalize="off" spellcheck="false"><small id="cState">Английские буквы и цифры, минимум 3</small></label>
+    <label class="fr"><input id="cBio" placeholder="Описание" maxlength="120"></label></div>
+    <button class="glass big-btn press blue" id="cGo">Создать канал</button><button type="button" class="glass big-btn press" id="shClose">Отмена</button></form>`;
+  sheet.hidden=false;let tm;
+  $('#cUser').oninput=e=>{
+    const v=e.target.value.trim(),s=$('#cState'),er=v&&fmtError(v);clearTimeout(tm);
+    if(!v||er){s.textContent=!v?"Английские буквы и цифры, минимум 3":er;s.className=er?"bad":"";return}
+    s.textContent="Проверяю…";s.className="";
+    tm=setTimeout(async()=>{try{const t=await taken(v);if($('#cUser')?.value.trim()!==v)return;s.textContent=t?"Этот юзернейм уже занят":`@${v} свободен ✓`;s.className=t?"bad":"ok"}catch{s.textContent="Не удалось проверить"}},350);
+  };
+  $('#shClose').onclick=closeSheet;
+  $('#chForm').onsubmit=async e=>{
+    e.preventDefault();
+    const name=$('#cName').value.trim(),user=$('#cUser').value.trim(),bio=$('#cBio').value.trim(),er=!name?"Напиши название":fmtError(user);
+    if(er)return toast(er);
+    $('#cGo').disabled=true;
+    try{
+      if(await taken(user)){$('#cGo').disabled=false;return toast("Этот юзернейм уже занят")}
+      const cid=fbPush(R('channels')).key;
+      await update(R(''),{[`channels/${cid}`]:{name,user,bio,owner:uidNow,createdAt:Date.now(),subs:{[uidNow]:true}},[`usernames/${user.toLowerCase()}`]:cid,[`userSubs/${uidNow}/${cid}`]:Date.now()});
+      closeSheet();toast("Канал создан");
+      setTimeout(()=>openChannel(cid),200);
+    }catch(err){$('#cGo').disabled=false;err.code==="PERMISSION_DENIED"?toast("Не удалось: юзернейм занят или нет прав"):dbErr(err)}
+  };
+}
+
+/* экран канала */
+let curCh=null,chPosts=[],chComments={},chSubs=[],infoCh=null,chEditing=false,io=null,cmPid=null;
+const countComments=pid=>(chComments[pid]||[]).length;
+function chUnwatch(){chSubs.forEach(f=>f());chSubs=[];chPosts=[];chComments={};io?.disconnect();io=null}
+function drawChWho(){
+  const c=channels[curCh];if(!c)return;
+  $('#chWho').innerHTML=`${ava(c,false)}<div><span class="name">${nameHtml(c)}</span><small>${subsWord(c.subs.length)}</small></div>`;
+}
+function drawChBar(){
+  const c=channels[curCh],bar=$('#chBar');if(!c)return;
+  const key=c.owner===uidNow?'own':subscribed(c.id)?'sub'+chMuted(c.id):'join';
+  if(bar.dataset.k===key)return;bar.dataset.k=key;
+  if(key==='own'){
+    bar.innerHTML=`<form class="line" id="chForm2" autocomplete="off"><button type="button" class="glass round press" id="chAttach" data-ic="clip" aria-label="Фото"></button><input type="text" class="glass" id="chText" placeholder="Новый пост…" maxlength="3000"><button class="glass round press blue" aria-label="Опубликовать" data-ic="send"></button></form>`;
+    bar.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=icon(e.dataset.ic));
+    $('#chAttach').onclick=()=>$('#chPhotoIn').click();
+    $('#chForm2').onsubmit=e=>{e.preventDefault();const t=$('#chText').value.trim();if(!t)return;$('#chText').value="";publish({type:"text",text:t})};
+  }else if(key==='join'){
+    bar.innerHTML=`<button class="glass big-btn press blue" id="chJoin">Подписаться</button>`;
+    $('#chJoin').onclick=()=>join(curCh);
+  }else{
+    bar.innerHTML=`<button class="glass big-btn press" id="chMute">${icon('bell')} ${chMuted(c.id)?'Включить уведомления':'Выключить уведомления'}</button>`;
+    $('#chMute').onclick=()=>{const v=!chMuted(c.id);mt.chMuted={...(mt.chMuted||{}),[c.id]:v||undefined};set(R(`userMeta/${uidNow}/chMuted/${c.id}`),v||null).catch(dbErr);bar.dataset.k="";drawChBar();toast(v?"Уведомления выключены":"Уведомления включены")};
+  }
+}
+const toPost=s=>{const v=s.val();return{id:s.key,...v,viewN:Object.keys(v.views||{}).length,seen:!!v.views?.[uidNow]}};
+function postEl(p,fresh){
+  const c=channels[curCh],el=document.createElement('div');
+  el.className="post glass"+(fresh?" new":"");el.dataset.id=p.id;
+  if(p.type==="image")el.insertAdjacentHTML('beforeend',`<img src="${p.src}" alt="Фото" draggable="false">`);
+  if(p.text){const t=document.createElement('div');t.className="ptext";t.textContent=p.text;el.append(t)}
+  const n=countComments(p.id);
+  el.insertAdjacentHTML('beforeend',`<div class="pfoot"><span class="pmeta">${icon('eye')} ${p.viewN} · ${clock(p.time)}</span></div>
+    <button class="pcm">${icon('chat')} ${n?pl(n,['комментарий','комментария','комментариев']):'Комментировать'}</button>`);
+  el.querySelector('img')?.addEventListener('click',()=>view(p.src));
+  el.querySelector('.pcm').onclick=()=>openComments(p.id);
+  if(c.owner===uidNow)hold(el,()=>menu([['trash',"Удалить пост",()=>update(R(''),{[`posts/${curCh}/${p.id}`]:null,[`comments/${curCh}/${p.id}`]:null}).catch(dbErr),"danger"]]));
+  io?.observe(el);
+  return el;
+}
+function openChannel(cid){
+  const c=channels[cid];if(!c)return;
+  chUnwatch();curCh=cid;$('#chBar').dataset.k="";
+  if(subscribed(cid))set(R(`userSubs/${uidNow}/${cid}`),Date.now()).catch(()=>{});
+  const box=$('#posts');box.innerHTML='<span class="day glass" id="chDay">Постов пока нет</span>';
+  io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;const p=chPosts.find(x=>x.id===e.target.dataset.id);
+    if(p&&!p.seen){p.seen=true;set(R(`posts/${cid}/${p.id}/views/${uidNow}`),true).catch(()=>{})}
+  }),{root:box,threshold:.6});
+  drawChWho();drawChBar();app.classList.add('chopen');
+  chSubs.push(
+    onChildAdded(R(`posts/${cid}`),s=>{if(curCh!==cid)return;const p=toPost(s);chPosts.push(p);$('#chDay').textContent="Посты канала";box.append(postEl(p,Date.now()-p.time<4000));if(Date.now()-p.time<4000||p.time>(userSubs[cid]||0))box.scrollTo({top:1e7,behavior:'smooth'});else if(chPosts.length===1)box.scrollTop=1e7},dbErr),
+    onChildChanged(R(`posts/${cid}`),s=>{const p=toPost(s),i=chPosts.findIndex(x=>x.id===p.id);if(i<0)return;p.seen=chPosts[i].seen||p.seen;chPosts[i]=p;const old=$(`#posts [data-id="${p.id}"]`);if(old){const el=postEl(p);io?.unobserve(old);old.replaceWith(el)}}),
+    onChildRemoved(R(`posts/${cid}`),s=>{chPosts=chPosts.filter(x=>x.id!==s.key);$(`#posts [data-id="${s.key}"]`)?.remove()}),
+    onValue(R(`comments/${cid}`),s=>{
+      const next={};s.forEach(pp=>{next[pp.key]=[];pp.forEach(c=>{next[pp.key].push({id:c.key,...c.val()})});next[pp.key].sort((a,b)=>a.time-b.time)});
+      const changed=chPosts.filter(p=>(next[p.id]||[]).length!==countComments(p.id));
+      chComments=next;
+      for(const p of changed){const old=$(`#posts [data-id="${p.id}"]`);if(old){const el=postEl(p);io?.unobserve(old);old.replaceWith(el)}}
+      if(cmPid)renderCm();
+    })
+  );
+  setTimeout(()=>{const b=$('#posts');if(chPosts.length)b.scrollTop=1e7},400);
+}
+function closeChannel(){chUnwatch();app.classList.remove('chopen');curCh=null;closeSheet();listAnim=false;renderList()}
+$('#chBack').onclick=closeChannel;
+$('#chWho').onclick=()=>openChannelInfo(curCh);
+
+async function publish(data){
+  const cid=curCh,pid=fbPush(R(`posts/${cid}`)).key,time=Date.now();
+  const post={type:data.type,time};if(data.text)post.text=data.text;if(data.src)post.src=data.src;
+  try{await update(R(''),{[`posts/${cid}/${pid}`]:post,[`channels/${cid}/last`]:{type:data.type,text:(data.text||"").slice(0,80),time}})}catch(e){dbErr(e)}
+}
+pick('#chPhotoIn',async f=>{const src=await shrink(f,1280),t=$('#chText');const text=t?.value.trim()||"";if(t)t.value="";publish({type:"image",src,text})});
+
+/* комментарии */
+function openComments(pid){
+  cmPid=pid;sheet.dataset.lock="";
+  sheet.innerHTML=`<div class="glass sh cm"><h3>Комментарии</h3><div id="cmList"></div>
+    <form class="line" id="cmForm" autocomplete="off"><input type="text" class="glass" id="cmText" placeholder="Написать комментарий…" maxlength="500"><button class="glass round press blue" aria-label="Отправить" id="cmSend"></button></form>
+    <button class="glass big-btn press" id="shClose" style="margin-top:8px">Закрыть</button></div>`;
+  $('#cmSend').innerHTML=icon('send');sheet.hidden=false;renderCm();
+  $('#shClose').onclick=closeSheet;
+  $('#cmForm').onsubmit=async e=>{
+    e.preventDefault();const text=$('#cmText').value.trim();if(!text)return;$('#cmText').value="";
+    const id=fbPush(R(`comments/${curCh}/${pid}`)).key;
+    try{await set(R(`comments/${curCh}/${pid}/${id}`),{from:uidNow,text,time:Date.now()})}catch(err){dbErr(err)}
+  };
+}
+function renderCm(){
+  const box=$('#cmList');if(!box)return;const list=chComments[cmPid]||[],c=channels[curCh];
+  box.innerHTML=list.length?"":'<div class="empty">Комментариев пока нет.<br>Напиши первым.</div>';
+  list.forEach(m=>{
+    const u=users[m.from],el=document.createElement('div');el.className="cmt";
+    el.innerHTML=`${u?ava(u,false):''}<div class="cmb"><span class="name">${u?nameHtml(u):'Удалён'}<small>${clock(m.time)}</small></span><p></p></div>${(m.from===uidNow||c?.owner===uidNow)?`<button class="cmx" aria-label="Удалить комментарий">${icon('close')}</button>`:''}`;
+    el.querySelector('p').textContent=m.text;
+    el.querySelector('.cmx')?.addEventListener('click',()=>set(R(`comments/${curCh}/${cmPid}/${m.id}`),null).catch(dbErr));
+    box.append(el);
+  });
+  box.scrollTop=1e7;
+}
+
+/* страница канала */
+function openChannelInfo(cid,silent){
+  const c=channels[cid];if(!c)return;infoCh=cid;
+  const box=$('#userPage'),own=c.owner===uidNow,sub=subscribed(cid),o=users[c.owner];
+  const field=(k,l,max)=>`<label class="fr"><input id="e_${k}" value="${esc(c[k])}" maxlength="${max}" placeholder="${l}" autocapitalize="off"><small>${l}</small></label>`;
+  box.className="scroll page";box.style.background="";
+  box.innerHTML=hero(c,subsWord(c.subs.length))+
+    `<div class="acts">${own?`<button class="glass press" id="chAva">${icon('clip')}Фото</button>${c.avatar?`<button class="glass press danger" id="chAvaDel">${icon('trash')}Убрать</button>`:''}<button class="glass press" id="chEdit">${icon('edit')}${chEditing?'Готово':'Изменить'}</button>`
+      :`<button class="glass press" id="chToggle">${sub?'Отписаться':'Подписаться'}</button>${sub?`<button class="glass press" id="chMute2">${icon('bell')}<span>${chMuted(cid)?'Вкл. звук':'Без звука'}</span></button>`:''}`}</div>`+
+    (chEditing?`<div class="glass card">${field('name','Название',40)}${field('user','Юзернейм',32)}${field('bio','Описание',120)}</div>`
+     :`<div class="glass card"><div class="fr">@${esc(c.user)}${also(c)}<small>Юзернейм канала</small></div>${c.bio?`<div class="fr">${esc(c.bio)}<small>Описание</small></div>`:''}${o?`<div class="fr">${esc(o.name)}${tick(o)}${star(o)}<small>Автор</small></div>`:''}</div>`);
+  zoom(box);if(!silent){box.scrollTop=0;app.classList.add('info')}
+  $('#chToggle')?.addEventListener('click',()=>sub?leave(cid):join(cid));
+  $('#chMute2')?.addEventListener('click',e=>{const v=!chMuted(cid);mt.chMuted={...(mt.chMuted||{}),[cid]:v||undefined};set(R(`userMeta/${uidNow}/chMuted/${cid}`),v||null).catch(dbErr);e.currentTarget.querySelector('span').textContent=v?'Вкл. звук':'Без звука'});
+  $('#chAva')?.addEventListener('click',()=>{avaTarget=cid;$('#chAvaIn').click()});
+  $('#chAvaDel')?.addEventListener('click',()=>set(R(`channels/${cid}/avatar`),"").catch(dbErr));
+  $('#chEdit')?.addEventListener('click',async()=>{
+    if(chEditing){
+      const name=$('#e_name').value.trim(),user=$('#e_user').value.trim(),bio=$('#e_bio').value.trim(),er=!name?"Название не может быть пустым":fmtError(user);
+      if(er)return toast(er);
+      try{
+        const changed=user.toLowerCase()!==c.user.toLowerCase();
+        if(changed&&await taken(user,cid))return toast("Этот юзернейм уже занят");
+        const up={[`channels/${cid}/name`]:name,[`channels/${cid}/bio`]:bio,[`channels/${cid}/user`]:user};
+        if(changed){up[`usernames/${c.user.toLowerCase()}`]=null;up[`usernames/${user.toLowerCase()}`]=cid}
+        await update(R(''),up);
+      }catch(e){return dbErr(e)}
+    }
+    chEditing=!chEditing;openChannelInfo(cid,true);
+  });
+}
+let avaTarget=null;
+pick('#chAvaIn',async f=>{if(!avaTarget)return;await set(R(`channels/${avaTarget}/avatar`),await shrink(f,320,true));toast("Фото канала обновлено")});
+$('#infoBack').addEventListener('click',()=>{infoCh=null;chEditing=false});
+
+/* продажа NFT системе за 70% цены */
+const sellPrice=type=>Math.floor(ITEMS[type].price*.7);
+async function sell(id){
+  const n=nfts[id];if(!n||n.owner!==uidNow||!ITEMS[n.type])return;
+  const price=sellPrice(n.type);
+  try{
+    await set(R(`nfts/${id}`),null);
+    await runTransaction(R(`balances/${uidNow}`),v=>(v||0)+price);
+    closeSheet();toast(`Продано за ${fmt(price)} GlassCoins`);
+  }catch(e){dbErr(e)}
+}
+
 /* ================= АДМИН-ПАНЕЛЬ ================= */
 function openAdmin(){
   if(!isAdmin)return;
@@ -1185,12 +1493,14 @@ function renderAdmin(){
   Object.values(users).filter(u=>!q||matches(u,q)).forEach(u=>{
     const el=document.createElement('div');el.className="glass card";
     el.innerHTML=`<div class="fr ucard">${ava(u,false)}<div class="mid"><span class="name">${nameHtml(u)}</span><p>@${esc(u.user)}</p></div></div>
-      <button class="fr toggle ${u.verified?'on':''}">Верификация<span class="sw"></span></button>
+      <button class="fr toggle ${u.verified?'on':''}" data-v>Верификация<span class="sw"></span></button>
+      <button class="fr toggle ${u.premium?'on':''}" data-pr>Glass Premium<span class="sw"></span></button>
       <div class="fr">Баланс: <b class="balv" data-ub="${u.id}">${fmt(bal[u.id])}</b> ${coin(15)} GlassCoins
       <form class="addrow coinform"><input type="number" min="1" max="1000000000" inputmode="numeric" placeholder="Сколько"><button>Добавить</button><button type="button" class="danger" data-a="sub">Списать</button></form></div>
       <div class="fr">Дополнительные юзернеймы<div class="chips">${u.extra.map((x,i)=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
       <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
-    el.querySelector('.toggle').onclick=()=>set(R(`users/${u.id}/verified`),u.verified?null:true).catch(dbErr);
+    el.querySelector('[data-v]').onclick=()=>set(R(`users/${u.id}/verified`),u.verified?null:true).catch(dbErr);
+    el.querySelector('[data-pr]').onclick=()=>update(R(''),{[`users/${u.id}/premium`]:u.premium?null:true,[`users/${u.id}/pbg`]:u.premium?null:u.pbg??null}).catch(dbErr);
     el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>update(R(''),{[`usernames/${b.dataset.x.toLowerCase()}`]:null,[`users/${u.id}/extra/${b.dataset.x.toLowerCase()}`]:null}).catch(dbErr));
     el.querySelector('form').onsubmit=async e=>{
       e.preventDefault();const v=e.target.querySelector('input').value.trim(),er=fmtError(v);
@@ -1207,6 +1517,27 @@ function renderAdmin(){
     };
     el.querySelector('.coinform').onsubmit=e=>{e.preventDefault();coinChange(1)};
     el.querySelector('[data-a=sub]').onclick=()=>coinChange(-1);
+    box.append(el);
+  });
+  const chs=Object.values(channels).filter(c=>!q||matches(c,q));
+  if(chs.length)box.insertAdjacentHTML('beforeend','<h2 class="title achan">Каналы</h2>');
+  chs.forEach(c=>{
+    const el=document.createElement('div');el.className="glass card";
+    el.innerHTML=`<div class="fr ucard">${ava(c,false)}<div class="mid"><span class="name"><span class="chtag">${mega()}</span>${nameHtml(c)}</span><p>@${esc(c.user)} · ${subsWord(c.subs.length)}</p></div></div>
+      <button class="fr toggle ${c.verified?'on':''}" data-v>Верификация<span class="sw"></span></button>
+      <div class="fr">Аватарка<div class="chips"><button class="glass" data-a="ava">Выбрать фото</button>${c.avatar?'<button class="glass danger" data-a="rm">Убрать</button>':''}</div></div>
+      <div class="fr">Дополнительные юзернеймы<div class="chips">${c.extra.map(x=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
+      <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
+    el.querySelector('[data-v]').onclick=()=>set(R(`channels/${c.id}/verified`),c.verified?null:true).catch(dbErr);
+    el.querySelector('[data-a=ava]').onclick=()=>{avaTarget=c.id;$('#chAvaIn').click()};
+    el.querySelector('[data-a=rm]')?.addEventListener('click',()=>set(R(`channels/${c.id}/avatar`),"").catch(dbErr));
+    el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>update(R(''),{[`usernames/${b.dataset.x.toLowerCase()}`]:null,[`channels/${c.id}/extra/${b.dataset.x.toLowerCase()}`]:null}).catch(dbErr));
+    el.querySelector('form').onsubmit=async e=>{
+      e.preventDefault();const v=e.target.querySelector('input').value.trim(),er=fmtError(v);
+      if(er)return toast(er);
+      try{if(await taken(v))return toast("Этот юзернейм уже занят");
+        await update(R(''),{[`usernames/${v.toLowerCase()}`]:c.id,[`channels/${c.id}/extra/${v.toLowerCase()}`]:true})}catch(err){dbErr(err)}
+    };
     box.append(el);
   });
 }
