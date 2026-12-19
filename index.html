@@ -126,6 +126,15 @@ h1{font-size:18px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:16px}
 .hero .ava{width:112px;height:112px;border-radius:56px;font-size:44px;cursor:pointer;transition:width .45s cubic-bezier(.3,1.3,.5,1),height .45s cubic-bezier(.3,1.3,.5,1),border-radius .35s}
 .hero .ava.full{width:100%;height:340px;border-radius:30px;font-size:140px}
+.halo{position:relative;width:100%;display:flex;justify-content:center}
+.fl{position:absolute;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;border:1.5px solid #ffffff55;background:radial-gradient(circle at 30% 22%,#ffffff66,transparent 42%),linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 18px #000a,inset 0 0 12px #ffffff30,inset 0 -6px 10px #0003;animation:lev 3.4s ease-in-out infinite;transition:opacity .25s,visibility .25s;z-index:2}
+.fl::after{content:"";position:absolute;inset:3px 8px auto;height:38%;border-radius:50%;background:linear-gradient(#ffffff55,transparent);pointer-events:none}
+.fl img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 3px 4px #0006)}
+.fl.s0{left:calc(50% - 110px);top:2px;animation-delay:0s}.fl.s1{right:calc(50% - 110px);top:2px;animation-delay:-.9s}
+.fl.s2{left:calc(50% - 156px);top:48px;animation-delay:-1.7s;animation-duration:3.9s}.fl.s3{right:calc(50% - 156px);top:48px;animation-delay:-2.4s;animation-duration:3.9s}
+.fl.s4{left:calc(50% - 106px);top:86px;animation-delay:-.4s;animation-duration:3.1s}.fl.s5{right:calc(50% - 106px);top:86px;animation-delay:-1.3s;animation-duration:3.1s}
+@keyframes lev{0%,100%{transform:translateY(0) translateX(0)}35%{transform:translateY(-7px) translateX(2px)}70%{transform:translateY(-3px) translateX(-2px)}}
+.halo:has(.ava.full) .fl{opacity:0;visibility:hidden}
 .hero h2{font-size:24px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere}
 .hero small{color:#ffffff80;font-size:14px}
 .acts{display:flex;gap:8px;margin-bottom:12px}
@@ -831,7 +840,8 @@ pick('#audioIn',async f=>{
 
 /* ================= ПРОФИЛИ ================= */
 const also=u=>u.extra.length?`<small class="also">а также ${u.extra.map(x=>`<em>@${esc(x)}</em>`).join(', ')}</small>`:'';
-const hero=(u,sub)=>`<div class="hero">${ava(u,false)}<h2>${nameHtml(u)}</h2><small>${sub}</small></div>`;
+const floats=id=>nftsOf(id).filter(n=>n.pinned).sort((a,b)=>a.pinned-b.pinned).slice(0,6).map((n,i)=>{const b=BGS[n.bg]||BGS[0];return`<button class="fl s${i}" data-n="${n.id}" style="--c1:${b.a};--c2:${b.b}" aria-label="${ITEMS[n.type].name} №${n.num}">${SNAP[n.type]?`<img src="${SNAP[n.type]}" alt="">`:''}</button>`}).join('');
+const hero=(u,sub)=>`<div class="hero"><div class="halo">${ava(u,false)}${floats(u.id)}</div><h2>${nameHtml(u)}</h2><small>${sub}</small></div>`;
 const zoom=box=>{const a=box.querySelector('.hero .ava');a.onclick=()=>a.classList.toggle('full')};
 
 function openProfile(id){
@@ -862,6 +872,7 @@ function renderProfile(){
   box.style.background=pbgCss(u);
   if(!editing){box.insertAdjacentHTML('beforeend',premiumPicker(u)+musHolder(u)+nftGrid(uidNow));bindNfts(box);musicInit(box,u,true);
     box.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;set(R(`users/${uidNow}/pbg`),i<0?null:i).then(()=>renderProfile()).catch(dbErr)})}
+  bindNfts(box);
   box.querySelector('#setAva').onclick=()=>$('#avaIn').click();
   box.querySelector('#delAva')?.addEventListener('click',()=>set(R(`users/${uidNow}/avatar`),"").then(()=>{renderProfile()}).catch(dbErr));
   box.querySelector('#editBtn').onclick=async()=>{
@@ -1152,7 +1163,8 @@ function onNfts(){
     if(seenNfts){for(const[k,n]of Object.entries(nfts))if(!seenNfts.has(k)&&n.owner===uidNow&&n.from&&n.from!==uidNow&&ITEMS[n.type])toast(`Тебе подарили «${ITEMS[n.type].name}» от @${users[n.from]?.user||'друга'}`)}
     seenNfts=new Set(Object.keys(nfts));
   }
-  if(uidNow&&tab===2&&!editing&&!app.classList.contains('info'))renderProfile()}
+  if(uidNow&&tab===2&&!editing&&!app.classList.contains('info'))renderProfile();
+  if(app.classList.contains('info')&&infoCh&&!chEditing&&channels[infoCh])openChannelInfo(infoCh,true)}
 const nftsOf=id=>Object.entries(nfts).map(([k,n])=>({id:k,...n})).filter(n=>n.owner===id&&ITEMS[n.type]&&BGS[n.bg]).sort((a,b)=>(b.pinned||0)-(a.pinned||0)||b.time-a.time);
 function nftGrid(id){
   const l=nftsOf(id);
@@ -1167,17 +1179,17 @@ sheet.onclick=e=>{if(e.target===sheet&&!sheet.dataset.lock)closeSheet()};
 
 function openNft(id){
   const n=nfts[id];if(!n||!ITEMS[n.type])return;
-  const it=ITEMS[n.type],bg=BGS[n.bg]||BGS[0],o=users[n.owner];
+  const it=ITEMS[n.type],bg=BGS[n.bg]||BGS[0],o=users[n.owner],oc=channels[n.owner],mine=n.owner===uidNow,chOwn=!!oc&&oc.owner===uidNow;
   sheet.dataset.lock="";
   sheet.innerHTML=`<div class="glass sh"><div class="nft rot stage p-${n.type}" style="--c1:${bg.a};--c2:${bg.b}"><div id="live"></div></div>
     <div class="glass card">
       <div class="fr">${esc(it.name)}<small>Название</small></div>
       <div class="fr">#${n.num}<small>Номер</small></div>
-      <div class="fr">${o?`@${esc(o.user)}${tick(o)}`:"Неизвестно"}<small>Владелец</small></div>
+      <div class="fr">${o?`@${esc(o.user)}${tick(o)}`:oc?`@${esc(oc.user)}${tick(oc)} · канал`:"Неизвестно"}<small>Владелец</small></div>
       <div class="fr"><span class="sw2" style="background:linear-gradient(135deg,${bg.a},${bg.b})"></span>${bg.n}<small>Фон</small></div>
       ${n.from&&n.from!==n.owner&&users[n.from]?`<div class="fr">@${esc(users[n.from].user)}${tick(users[n.from])}<small>Подарил</small></div>`:''}
       <div class="fr">${new Date(n.time).toLocaleDateString('ru')}<small>Получен</small></div>
-    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="tfNft">Передать другу · ${coin(15)} ${TRANSFER_FEE}</button><button class="glass big-btn press" id="sellNft">Продать за ${coin(16)} ${fmt(sellPrice(n.type))}</button><button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
+    </div>${chOwn?`<button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить у канала':'Закрепить у канала'}</button>`:''}${mine?`<button class="glass big-btn press" id="tfNft">Передать другу · ${coin(15)} ${TRANSFER_FEE}</button><button class="glass big-btn press" id="sellNft">Продать за ${coin(16)} ${fmt(sellPrice(n.type))}</button><button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
   sheet.hidden=false;
   if(!Live.mount($('#live'),n.type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[n.type]||''}" alt="">`;
   $('#shClose').onclick=closeSheet;
@@ -1189,8 +1201,8 @@ function openNft(id){
     b._t=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('danger');b.innerHTML=`Продать за ${coin(16)} ${fmt(sellPrice(n.type))}`},4000);
   });
   $('#pinNft')?.addEventListener('click',()=>{
-    if(!n.pinned&&nftsOf(uidNow).filter(x=>x.pinned).length>=6)return toast("Можно закрепить не больше 6");
-    set(R(`nfts/${id}/pinned`),n.pinned?null:Date.now()).then(()=>{toast(n.pinned?"Откреплено":"Закреплено в профиле");closeSheet()}).catch(dbErr);
+    if(!n.pinned&&nftsOf(n.owner).filter(x=>x.pinned).length>=6)return toast("Можно закрепить не больше 6");
+    set(R(`nfts/${id}/pinned`),n.pinned?null:Date.now()).then(()=>{toast(n.pinned?"Откреплено":"Закреплено у аватарки");closeSheet()}).catch(dbErr);
   });
 }
 
@@ -1488,6 +1500,7 @@ function openChannelInfo(cid,silent){
       :`<button class="glass press" id="chToggle">${sub?'Отписаться':'Подписаться'}</button>${sub?`<button class="glass press" id="chMute2">${icon('bell')}<span>${chMuted(cid)?'Вкл. звук':'Без звука'}</span></button>`:''}`}</div>`+
     (chEditing?`<div class="glass card">${field('name','Название',40)}${field('user','Юзернейм',32)}${field('bio','Описание',120)}</div>`
      :`<div class="glass card"><div class="fr">@${esc(c.user)}${also(c)}<small>Юзернейм канала</small></div>${c.bio?`<div class="fr">${esc(c.bio)}<small>Описание</small></div>`:''}${o?`<div class="fr">${esc(o.name)}${tick(o)}${star(o)}<small>Автор</small></div>`:''}</div>`);
+  if(!chEditing){box.insertAdjacentHTML('beforeend',nftGrid(cid))}bindNfts(box);
   zoom(box);if(!silent){box.scrollTop=0;app.classList.add('info')}
   $('#chToggle')?.addEventListener('click',()=>sub?leave(cid):join(cid));
   $('#chMute2')?.addEventListener('click',e=>{const v=!chMuted(cid);mt.chMuted={...(mt.chMuted||{}),[cid]:v||undefined};set(R(`userMeta/${uidNow}/chMuted/${cid}`),v||null).catch(dbErr);e.currentTarget.querySelector('span').textContent=v?'Вкл. звук':'Без звука'});
@@ -1665,18 +1678,21 @@ function openTransfer(id){
   sheet.dataset.lock="";
   sheet.innerHTML=`<form class="glass sh" id="tfForm" autocomplete="off"><h3>Передать NFT</h3>
     <div style="width:46%;margin:0 auto 10px">${tile(n.type,n.bg,`<i class="num">#${n.num}</i>`)}</div>
-    <p class="hint" style="text-align:center;padding-top:0">${esc(it.name)} #${n.num}. Передача стоит ${coin(14)} ${TRANSFER_FEE}</p>
-    <label class="glass search" style="margin-bottom:4px"><input id="tfTo" placeholder="@юзернейм получателя целиком" autocapitalize="off"></label>
+    <p class="hint" style="text-align:center;padding-top:0">${esc(it.name)} #${n.num}. Другу или каналу. Передача стоит ${coin(14)} ${TRANSFER_FEE}</p>
+    <label class="glass search" style="margin-bottom:4px"><input id="tfTo" placeholder="@юзернейм человека или канала" autocapitalize="off"></label>
     <small class="hint" id="tfState" style="display:block;padding:2px 10px 8px">Напиши юзернейм полностью</small>
     <button class="glass big-btn press blue" id="tfGo" disabled>${lack>0?`Не хватает ${fmt(lack)}`:`Передать за ${coin(16)} ${TRANSFER_FEE}`}</button>
     <button type="button" class="glass big-btn press" id="shClose">Отмена</button></form>`;
-  sheet.hidden=false;let to=null;
+  sheet.hidden=false;let to=null,toCh=false;
   $('#shClose').onclick=closeSheet;
   $('#tfTo').oninput=()=>{
     const v=$('#tfTo').value.trim().replace(/^@/,'').toLowerCase(),st=$('#tfState');to=null;
     if(!v){st.textContent="Напиши юзернейм полностью";st.className="hint"}
     else{const u=Object.values(users).find(x=>x.id!==uidNow&&[x.user,...x.extra].some(y=>y.toLowerCase()===v));
-      if(u){to=u.id;st.innerHTML=`Получатель: ${esc(u.name)}${tick(u)}${star(u)}`;st.className="hint ok"}else{st.textContent="Пользователь не найден";st.className="hint bad"}}
+      const ch=!u&&Object.values(channels).find(x=>[x.user,...x.extra].some(y=>y.toLowerCase()===v));
+      if(u){to=u.id;toCh=false;st.innerHTML=`Получатель: ${esc(u.name)}${tick(u)}${star(u)}`;st.className="hint ok"}
+      else if(ch){to=ch.id;toCh=true;st.innerHTML=`Канал: ${esc(ch.name)}${tick(ch)}`;st.className="hint ok"}
+      else{st.textContent="Не найдено";st.className="hint bad"}}
     $('#tfGo').disabled=lack>0||!to;
   };
   $('#tfForm').onsubmit=async e=>{
@@ -1684,7 +1700,9 @@ function openTransfer(id){
     try{
       await update(R(''),{[`nfts/${id}/owner`]:to,[`nfts/${id}/from`]:uidNow,[`nfts/${id}/pinned`]:null});
       await runTransaction(R(`balances/${uidNow}`),v=>(v||0)>=TRANSFER_FEE?(v||0)-TRANSFER_FEE:undefined);
-      closeSheet();toast("NFT передан");
+      closeSheet();
+      if(toCh){toast("NFT передан каналу");openChannelInfo(to);return}
+      toast("NFT передан");
       await giftMsg(to,{...n,id},'transfer');openChat(to);
     }catch(err){$('#tfGo').disabled=false;dbErr(err)}
   };
