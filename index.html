@@ -408,7 +408,7 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getDatabase,ref,onValue,get,set,update,push as fbPush,runTransaction,onDisconnect,serverTimestamp,onChildAdded,onChildChanged,onChildRemoved} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,get,set,update,remove,push as fbPush,runTransaction,onDisconnect,serverTimestamp,onChildAdded,onChildChanged,onChildRemoved} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCK_KNBBriDJ4i99dWJ3CIV9AY3PowqaBo",
@@ -1557,7 +1557,7 @@ async function musicInit(box,u,own){
 let musicCtx=null;
 pick('#trackIn',async f=>{
   if(!me()?.premium)return toast("Музыка доступна с Glass Premium");
-  if(f.size>2.5e6)return toast("Файл больше 2,5 МБ");
+  if(f.size>7*1048576)return toast("Файл больше 7 МБ — загрузить нельзя");
   const src=await readFile(f),a=new Audio(src);
   await new Promise(ok=>{a.onloadedmetadata=a.onerror=ok});
   if(!isFinite(a.duration))return toast("Это не похоже на аудио");
@@ -1698,25 +1698,25 @@ function openAdmin(){
 $('#adminBack').onclick=()=>{app.classList.remove('admin');renderList()};
 $('#aq').oninput=()=>renderAdmin();
 function renderAdmin(){
-  const q=$('#aq').value.trim().toLowerCase(),box=$('#aList');box.innerHTML="";
+  const q=$('#aq').value.trim().toLowerCase(),box=$('#aList');const dr=[...box.querySelectorAll('form input')].map(i=>[i.closest('.card')?.dataset.k,i.placeholder,i.value,i===document.activeElement]);box.innerHTML="";
   Object.values(users).filter(u=>!q||matches(u,q)).forEach(u=>{
-    const el=document.createElement('div');el.className="glass card";
+    const el=document.createElement('div');el.className="glass card";el.dataset.k=u.id;
     el.innerHTML=`<div class="fr ucard">${ava(u,false)}<div class="mid"><span class="name">${nameHtml(u)}</span><p>@${esc(u.user)}</p></div></div>
       <button class="fr toggle ${u.verified?'on':''}" data-v>Верификация<span class="sw"></span></button>
       <button class="fr toggle ${u.premium?'on':''}" data-pr>Glass Premium<span class="sw"></span></button>
       <div class="fr">Баланс: <b class="balv" data-ub="${u.id}">${fmt(bal[u.id])}</b> ${coin(15)} GlassCoins
       <form class="addrow coinform"><input type="number" min="1" max="1000000000" inputmode="numeric" placeholder="Сколько"><button>Добавить</button><button type="button" class="danger" data-a="sub">Списать</button></form></div>
       <div class="fr">Дополнительные юзернеймы<div class="chips">${u.extra.map((x,i)=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
-      <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
+      <form class="addrow xform"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
     el.querySelector('[data-v]').onclick=()=>set(R(`users/${u.id}/verified`),u.verified?null:true).catch(dbErr);
     el.querySelector('[data-pr]').onclick=()=>set(R(`users/${u.id}/premium`),u.premium?null:true).catch(dbErr);
     el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>update(R(''),{[`usernames/${b.dataset.x.toLowerCase()}`]:null,[`users/${u.id}/extra/${b.dataset.x.toLowerCase()}`]:null}).catch(dbErr));
-    el.querySelector('form').onsubmit=async e=>{
+    el.querySelector('.xform').onsubmit=async e=>{
       e.preventDefault();const v=e.target.querySelector('input').value.trim(),er=fmtError(v);
       if(er)return toast(er);
       try{
         if(await taken(v))return toast("Этот юзернейм уже занят");
-        await update(R(''),{[`usernames/${v.toLowerCase()}`]:u.id,[`users/${u.id}/extra/${v.toLowerCase()}`]:true});
+        await set(R(`usernames/${v.toLowerCase()}`),u.id);try{await set(R(`users/${u.id}/extra/${v.toLowerCase()}`),true)}catch(e2){await remove(R(`usernames/${v.toLowerCase()}`)).catch(()=>{});throw e2}toast('Добавлено: @'+v.toLowerCase());
       }catch(err){dbErr(err)}
     };
     const coinChange=async sign=>{
@@ -1726,6 +1726,7 @@ function renderAdmin(){
     };
     el.querySelector('.coinform').onsubmit=e=>{e.preventDefault();coinChange(1)};
     el.querySelector('[data-a=sub]').onclick=()=>coinChange(-1);
+    const d=dr.find(x=>x[0]===u.id&&x[1]===(el.querySelector('form input')?.placeholder));if(d&&d[2]){const inp=el.querySelector('form input');inp.value=d[2];if(d[3])setTimeout(()=>inp.focus(),0)}
     box.append(el);
   });
   const chs=Object.values(channels).filter(c=>!q||matches(c,q));
@@ -1736,16 +1737,16 @@ function renderAdmin(){
       <button class="fr toggle ${c.verified?'on':''}" data-v>Верификация<span class="sw"></span></button>
       <div class="fr">Аватарка<div class="chips"><button class="glass" data-a="ava">Выбрать фото</button>${c.avatar?'<button class="glass danger" data-a="rm">Убрать</button>':''}</div></div>
       <div class="fr">Дополнительные юзернеймы<div class="chips">${c.extra.map(x=>`<button class="glass" data-x="${esc(x)}" aria-label="Удалить ${esc(x)}">@${esc(x)} ✕</button>`).join('')||'<small>Нет</small>'}</div>
-      <form class="addrow"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
+      <form class="addrow xform"><input placeholder="новый юзернейм" maxlength="32" autocapitalize="off"><button>Добавить</button></form></div>`;
     el.querySelector('[data-v]').onclick=()=>set(R(`channels/${c.id}/verified`),c.verified?null:true).catch(dbErr);
     el.querySelector('[data-a=ava]').onclick=()=>{avaTarget=c.id;$('#chAvaIn').click()};
     el.querySelector('[data-a=rm]')?.addEventListener('click',()=>set(R(`channels/${c.id}/avatar`),"").catch(dbErr));
     el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>update(R(''),{[`usernames/${b.dataset.x.toLowerCase()}`]:null,[`channels/${c.id}/extra/${b.dataset.x.toLowerCase()}`]:null}).catch(dbErr));
-    el.querySelector('form').onsubmit=async e=>{
+    el.querySelector('.xform').onsubmit=async e=>{
       e.preventDefault();const v=e.target.querySelector('input').value.trim(),er=fmtError(v);
       if(er)return toast(er);
       try{if(await taken(v))return toast("Этот юзернейм уже занят");
-        await update(R(''),{[`usernames/${v.toLowerCase()}`]:c.id,[`channels/${c.id}/extra/${v.toLowerCase()}`]:true})}catch(err){dbErr(err)}
+        await set(R(`usernames/${v.toLowerCase()}`),c.id);try{await set(R(`channels/${c.id}/extra/${v.toLowerCase()}`),true)}catch(e2){await remove(R(`usernames/${v.toLowerCase()}`)).catch(()=>{});throw e2}toast('Добавлено: @'+v.toLowerCase())}catch(err){dbErr(err)}
     };
     box.append(el);
   });
