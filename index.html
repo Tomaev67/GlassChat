@@ -270,6 +270,40 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 .swatch.none{background:#000;position:relative}.swatch.none::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#ff6b78;transform:rotate(-45deg)}
 .pbgs{gap:10px!important}
 .achan{margin-top:14px;font-size:18px}
+
+.mini{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);display:flex;align-items:center;gap:10px;border-radius:26px;padding:7px 8px 7px 8px;animation:rise .35s both}
+#miniBar{flex:1;display:flex;align-items:center;gap:10px;min-width:0;text-align:left;position:relative;border-radius:20px}
+#miniBar::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;border-radius:2px;width:var(--p,0%);background:#63bdf5;transition:width .25s linear}
+.miniCover{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#3b9fdc,#7a4fd6);flex:none}
+.mini.playing .miniCover{animation:starspin 3s linear infinite}
+.mini b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini p{font-size:12px;color:#ffffff80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .round{width:38px;height:38px}
+.trk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14;cursor:pointer}
+.trk:last-child{border:0}
+.trkplay{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#3b9fdc,#7a4fd6);flex:none}
+.trk.on b{color:#63bdf5}.trk small{color:#ffffff80}
+.trk .mid b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trk .mid p{font-size:12px;color:#ffffff80;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px}.eq i{width:3px;background:#fff;border-radius:2px;animation:eqb .7s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:60%}.eq i:nth-child(2){height:100%;animation-delay:-.3s}.eq i:nth-child(3){height:45%;animation-delay:-.5s}
+@keyframes eqb{to{transform:scaleY(.3)}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #fff6;border-top-color:#fff;animation:spin .8s linear infinite;display:block}
+.cover{position:relative;width:70%;aspect-ratio:1;margin:8px auto 14px;border-radius:30px;background:linear-gradient(135deg,#3b9fdc,#7a4fd6 60%,#e0539a);overflow:hidden;display:grid;place-items:center;box-shadow:0 14px 40px #0008}
+.cover .disc{width:46%;aspect-ratio:1;border-radius:50%;border:10px solid #ffffff30;background:radial-gradient(circle,#fff 0 12%,#ffffff22 13% 100%)}
+#plFull.playing .disc{animation:spin 6s linear infinite}
+.coverbars{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;height:26px;align-items:flex-end}
+.coverbars i{width:6px;height:100%;border-radius:3px;background:#ffffffaa;transform:scaleY(.2);transform-origin:bottom}
+#plFull.playing .coverbars i{animation:eqb2 .8s ease-in-out infinite alternate}
+#plFull.playing .coverbars i:nth-child(2){animation-delay:-.2s}#plFull.playing .coverbars i:nth-child(3){animation-delay:-.45s}#plFull.playing .coverbars i:nth-child(4){animation-delay:-.1s}#plFull.playing .coverbars i:nth-child(5){animation-delay:-.6s}
+@keyframes eqb2{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.plt{display:flex;justify-content:space-between;color:#ffffff90;padding:0 4px}
+.plc{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:8px}
+.plc .plbig{width:64px;height:64px}.plc .plbig svg.i{width:28px;height:28px}
+.msg.giftmsg{width:min(68%,250px);padding:6px;border-radius:24px 24px 24px 8px}
+.msg.giftmsg.me{border-radius:24px 24px 8px 24px}
+.giftmsg .nft{border-radius:18px;cursor:pointer}
+.giftmsg.new{animation:giftpop .8s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes giftpop{0%{opacity:0;transform:translateY(40px) scale(.5) rotate(-6deg)}60%{transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:none}}
+.gcap{padding:8px 6px 2px;display:grid;gap:2px}.gcap b{font-size:12px;color:#9bd5ff;font-weight:600}.gcap span{font-size:15px;font-weight:600}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -357,6 +391,7 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
   <header class="top"><div class="row"><button class="glass round press" id="chBack" data-ic="back" aria-label="Назад из канала"></button><button class="glass who press" id="chWho" aria-label="О канале"></button></div></header>
   <div id="chBar"></div>
 </section>
+<div class="glass mini" id="mini" hidden><button id="miniBar" aria-label="Открыть плеер"><span class="miniCover"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span><span style="min-width:0"><b id="miniT"></b><p id="miniA"></p></span></button><button class="glass round press" id="miniPlay" aria-label="Играть или пауза"></button><button class="glass round press" id="miniClose" data-ic="close" aria-label="Закрыть плеер"></button></div>
 <div class="glass ptip" id="ptip" hidden><svg viewBox="0 0 24 24"><path fill="#ffc83d" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round" d="M12 2.3l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 16.9 6.1 20.1l1.3-6.5L2.6 9.1l6.5-.8z"/></svg>Glass Premium</div>
 <div class="overlay sheetwrap" id="sheet" hidden></div>
 <div class="overlay" id="menu" hidden></div>
@@ -365,6 +400,7 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 <input type="file" id="photoIn" accept="image/*" hidden>
 <input type="file" id="avaIn" accept="image/*" hidden>
 <input type="file" id="chPhotoIn" accept="image/*" hidden>
+<input type="file" id="trackIn" accept="audio/*" hidden>
 <input type="file" id="chAvaIn" accept="image/*" hidden>
 <input type="file" id="audioIn" accept="audio/*" hidden>
 </main>
@@ -397,7 +433,7 @@ const P={
  trash:"M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13",play:"M8 5l11 7-11 7z",pause:"M8 5v14M16 5v14",
  pin:"M9 3h6l-1 6 4 4H6l4-4zM12 13v8",reply:"M9 7l-5 5 5 5M4 12h9a7 7 0 017 7",heart:"M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z",
  copy:"M8 8h12v12H8zM4 16V4h12",bell:"M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"};
-P.mega="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15 8.5a4.5 4.5 0 010 7M18 5.5a9 9 0 010 13";P.eye="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z";
+P.plus="M12 5v14M5 12h14";P.prev="M6 5v14M18 5L9 12l9 7z";P.next="M18 5v14M6 5l9 7-9 7z";P.mega="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15 8.5a4.5 4.5 0 010 7M18 5.5a9 9 0 010 13";P.eye="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z";
 const icon=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 $$('[data-ic]').forEach(e=>e.innerHTML=icon(e.dataset.ic));
 const TICK=`<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Подтверждён"><path fill="#3aa8ff" d="M12 1l2.7 2.3 3.5-.2.9 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.9 3.4-3.5-.2L12 23l-2.7-2.9-3.5.2-.9-3.4-3-1.9 1.3-3.3-1.3-3.3 3-1.9.9-3.4 3.5.2z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.3l3 3 6-6.3"/></svg>`;
@@ -426,7 +462,7 @@ const nameHtml=u=>`<span>${esc(u.name)}</span>${tick(u)}${star(u)}`;
 const isOnline=u=>u.id===uidNow||presence[u.id]?.online===true;
 const status=u=>isOnline(u)?"в сети":presence[u.id]?.t?`был(а) в ${clock(presence[u.id].t)}`:"был(а) давно";
 const ava=(u,dot=true)=>`<span class="ava ${dot&&isOnline(u)?'on':''}" style="background:linear-gradient(135deg,${u.color})">${esc([...u.name.trim()][0]||"?")}${u.avatar?`<img src="${u.avatar}" alt="">`:''}</span>`;
-const preview=m=>!m?"Нет сообщений":m.type==="voice"?"🎤 Голосовое сообщение":m.type==="image"?"🖼 Фото":m.text||"";
+const preview=m=>!m?"Нет сообщений":m.type==="voice"?"🎤 Голосовое сообщение":m.type==="image"?"🖼 Фото":m.type==="gift"?`Подарок: ${m.item?`${ITEMS[m.item]?.name||"NFT"} #${m.num}`:m.text}`:m.text||"";
 const matches=(u,q)=>u.name.toLowerCase().includes(q)||[u.user,...u.extra].some(x=>x.toLowerCase().includes(q.replace(/^@/,'')));
 const dbErr=e=>{console.error(e);toast(e?.code==="PERMISSION_DENIED"||/permission/i.test(e?.message||"")?"Нет доступа: проверь правила базы":"Ошибка сети")};
 
@@ -511,7 +547,7 @@ async function boot(id){
 }
 function teardown(){
   subs.forEach(f=>f());subs=[];unwatchChat();stopAudio();stopRec(false);
-  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};seenNfts=null;bal={};balAll=false;channels={};userSubs={};chUnwatch();curCh=null;infoCh=null;cur=null;editing=false;closeSheet();
+  uidNow=null;users={};ucs={};presence={};isAdmin=false;nfts={};seenNfts=null;bal={};balAll=false;channels={};userSubs={};plStop();chUnwatch();curCh=null;infoCh=null;cur=null;editing=false;closeSheet();
   mt={pins:{},muted:{},size:16,anim:true};app.className="phone";app.style.removeProperty('--fs');
 }
 function onUsers(){if(tab===0&&uidNow)renderList();if(cur)drawWho();if(app.classList.contains('admin'))renderAdmin()}
@@ -648,7 +684,13 @@ function bubble(m,fresh){
     qb.onclick=()=>q&&jump(q.id);el.append(qb);
   }
   const time=`<time>${clock(m.time)}${mine?" ✓":""}</time>`;
-  if(m.type==="image"){
+  if(m.type==="gift"){
+    el.classList.add('giftmsg');
+    const it=ITEMS[m.item],verb=m.kind==="transfer"?(mine?"Ты передал(а) NFT":"Тебе передали NFT"):(mine?"Ты подарил(а) NFT":"Тебе подарили NFT");
+    el.insertAdjacentHTML('beforeend',`${tile(m.item,m.bg,'','rot')}<div class="gcap"><b>${verb}</b><span>${esc(it?.name||'NFT')} #${m.num}</span></div>${time}`);
+    el.querySelector('.nft').onclick=()=>nfts[m.nft]?openNft(m.nft):toast("Этого NFT уже нет у получателя");
+    if(fresh)setTimeout(()=>burst(el.querySelector('.nft')),350);
+  }else if(m.type==="image"){
     el.classList.add('pic');el.insertAdjacentHTML('beforeend',`<img src="${m.src}" alt="Фото" draggable="false">${time}`);
     const img=el.querySelector('img');img.onclick=()=>view(m.src);
     img.onload=()=>{const b=$('#msgs');if(b.scrollHeight-b.scrollTop-b.clientHeight<700)down(false)};
@@ -798,9 +840,9 @@ function openProfile(id){
   box.innerHTML=hero(u,status(u))+
     `<div class="acts"><button class="glass press" id="toChat">${icon('chat')}Чат</button><button class="glass press" id="mute">${icon('bell')}<span>${mt.muted[id]?'Вкл. звук':'Без звука'}</span></button></div>
     <div class="glass card"><div class="fr">@${esc(u.user)}${also(u)}<small>Имя пользователя</small></div>${row(u.bio,'О себе')}</div>
-    ${nftGrid(id)}<div class="glass card"><div class="fr">Медиа</div></div>`+
+    ${musHolder(u)}${nftGrid(id)}<div class="glass card"><div class="fr">Медиа</div></div>`+
     (pics.length?`<div class="media">${pics.map(m=>`<img src="${m.src}" alt="Фото">`).join('')}</div>`:'<div class="empty">Пока нет фото</div>');
-  bindNfts(box);
+  bindNfts(box);musicInit(box,u,false);
   box.querySelectorAll('.media img').forEach(i=>i.onclick=()=>view(i.src));
   box.querySelector('#toChat').onclick=()=>app.classList.remove('info');
   box.querySelector('#mute').onclick=e=>{const v=!mt.muted[id];mt.muted[id]=v;set(R(`userMeta/${uidNow}/muted/${id}`),v||null).catch(dbErr);e.currentTarget.querySelector('span').textContent=v?'Вкл. звук':'Без звука'};
@@ -818,7 +860,7 @@ function renderProfile(){
     (editing?`<div class="glass card">${field('name','Имя',40)}${field('user','Имя пользователя',32)}${field('bio','О себе',70)}</div>`
     :`<div class="glass card"><div class="fr">@${esc(u.user)}${also(u)}<small>Имя пользователя</small></div><div class="fr">${esc(u.bio||"Пока ничего")}<small>О себе</small></div></div>`);
   box.style.background=pbgCss(u);
-  if(!editing){box.insertAdjacentHTML('beforeend',premiumPicker(u)+nftGrid(uidNow));bindNfts(box);
+  if(!editing){box.insertAdjacentHTML('beforeend',premiumPicker(u)+musHolder(u)+nftGrid(uidNow));bindNfts(box);musicInit(box,u,true);
     box.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;set(R(`users/${uidNow}/pbg`),i<0?null:i).then(()=>renderProfile()).catch(dbErr)})}
   box.querySelector('#setAva').onclick=()=>$('#avaIn').click();
   box.querySelector('#delAva')?.addEventListener('click',()=>set(R(`users/${uidNow}/avatar`),"").then(()=>{renderProfile()}).catch(dbErr));
@@ -1135,10 +1177,11 @@ function openNft(id){
       <div class="fr"><span class="sw2" style="background:linear-gradient(135deg,${bg.a},${bg.b})"></span>${bg.n}<small>Фон</small></div>
       ${n.from&&n.from!==n.owner&&users[n.from]?`<div class="fr">@${esc(users[n.from].user)}${tick(users[n.from])}<small>Подарил</small></div>`:''}
       <div class="fr">${new Date(n.time).toLocaleDateString('ru')}<small>Получен</small></div>
-    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="sellNft">Продать за ${coin(16)} ${fmt(sellPrice(n.type))}</button><button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
+    </div>${n.owner===uidNow?`<button class="glass big-btn press" id="tfNft">Передать другу · ${coin(15)} ${TRANSFER_FEE}</button><button class="glass big-btn press" id="sellNft">Продать за ${coin(16)} ${fmt(sellPrice(n.type))}</button><button class="glass big-btn press" id="pinNft">${icon('pin')} ${n.pinned?'Открепить в профиле':'Закрепить в профиле'}</button>`:''}<button class="glass big-btn press" id="shClose">Закрыть</button></div>`;
   sheet.hidden=false;
   if(!Live.mount($('#live'),n.type))$('#live').innerHTML=`<img class="mdl" src="${SNAP[n.type]||''}" alt="">`;
   $('#shClose').onclick=closeSheet;
+  $('#tfNft')?.addEventListener('click',()=>openTransfer(id));
   $('#sellNft')?.addEventListener('click',e=>{
     const b=e.currentTarget;
     if(b.dataset.arm){clearTimeout(b._t);return sell(id)}
@@ -1206,12 +1249,12 @@ async function buy(type,to){
     await set(R(`nfts/${id}`),{type,num,bg,owner:to,from:uidNow,time:Date.now()});
     const pay=await runTransaction(R(`balances/${uidNow}`),v=>(v||0)>=it.price?(v||0)-it.price:undefined);
     if(!pay.committed){await set(R(`nfts/${id}`),null);closeSheet();return toast("Не хватает GlassCoins")}
-    reveal({type,num,bg,to});
+    reveal({type,num,bg,to,id});
   }catch(e){closeSheet();dbErr(e)}
   finally{buying=false}
 }
 
-function reveal({type,num,bg,to}){
+function reveal({type,num,bg,to,id}){
   Live.unmount();clearInterval(cycle);reelTimers.forEach(clearTimeout);reelTimers=[];
   sheet.dataset.lock="1";
   sheet.innerHTML=`<div class="glass sh reveal"><div class="nft rot stage p-${type}" id="stage" style="--c1:#222a38;--c2:#05070b">
@@ -1240,7 +1283,7 @@ function reveal({type,num,bg,to}){
     $('#rSub').textContent=`Фон: ${BGS[bg].n}`+(to!==uidNow?` · для @${users[to]?.user||'друга'}`:'');
     $('#rDone').hidden=false;sheet.dataset.lock="";
   },at+450));
-  $('#rDone').onclick=()=>{closeSheet();closeMarket()};
+  $('#rDone').onclick=async()=>{closeSheet();closeMarket();if(to!==uidNow){await giftMsg(to,{id,type,num,bg},'buy');openChat(to)}};
 }
 
 
@@ -1479,6 +1522,172 @@ async function sell(id){
     await runTransaction(R(`balances/${uidNow}`),v=>(v||0)+price);
     closeSheet();toast(`Продано за ${fmt(price)} GlassCoins`);
   }catch(e){dbErr(e)}
+}
+
+
+/* ================= МУЗЫКА (Glass Premium) ================= */
+const Pl={a:new Audio(),list:[],i:-1,uid:null,cache:new Map(),loading:false};
+const curTrack=()=>Pl.list[Pl.i];
+const trackKey=()=>Pl.uid+'/'+curTrack()?.id;
+function musHolder(u){return u&&u.premium?`<div class="musHolder" data-u="${u.id}"></div>`:''}
+const trackRow=(t,i,uid,own)=>{
+  const on=Pl.uid===uid&&curTrack()?.id===t.id;
+  return`<div class="trk ${on?'on':''}" data-i="${i}"><button class="trkplay" aria-label="Играть">${on&&!Pl.a.paused?'<span class="eq"><i></i><i></i><i></i></span>':icon(on&&!Pl.a.paused?'pause':'play')}</button>
+    <div class="mid"><b>${esc(t.title)}</b><p>${esc(t.artist||'Неизвестный исполнитель')}</p></div><small>${mmss(t.dur||0)}</small>${own?`<button class="cmx" data-del="${t.id}" aria-label="Удалить трек">${icon('trash')}</button>`:''}</div>`;
+};
+async function musicInit(box,u,own){
+  const h=box.querySelector('.musHolder');if(!h)return;
+  h.innerHTML=`<div class="sec">Музыка <span id="mCount"></span></div><div class="glass card musbox"><div class="empty" style="padding:14px">Загружаю…</div></div>`;
+  let list=[];
+  try{const s=await get(R(`musicMeta/${u.id}`));s.forEach(c=>{list.push({id:c.key,...c.val()})});list.sort((a,b)=>a.time-b.time)}catch(e){return dbErr(e)}
+  if(!h.isConnected)return;
+  const bx=h.querySelector('.musbox');h.querySelector('#mCount').textContent=list.length||"пока нет";
+  const draw=()=>{
+    bx.innerHTML=(list.length?list.map((t,i)=>trackRow(t,i,u.id,own)).join(''):`<div class="empty" style="padding:14px">${own?'Добавь свой первый трек':'Пока нет треков'}</div>`)+
+      (own&&list.length<5?`<button class="fr toggle" id="addTrack" style="color:#63bdf5">Добавить трек<span>${icon('plus')}</span></button>`:'');
+    bx.querySelectorAll('.trk').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-del]'))return;plPlay(list,+r.dataset.i,u.id)});
+    bx.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.del;if(Pl.uid===u.id&&curTrack()?.id===id)plStop();
+      try{await update(R(''),{[`musicMeta/${u.id}/${id}`]:null,[`musicData/${u.id}/${id}`]:null});list=list.filter(t=>t.id!==id);h.querySelector('#mCount').textContent=list.length||"пока нет";draw()}catch(e){dbErr(e)}
+    });
+    bx.querySelector('#addTrack')?.addEventListener('click',()=>{musicCtx={uid:u.id,refresh:()=>musicInit(box,u,own)};$('#trackIn').click()});
+  };
+  draw();h._redraw=draw;
+}
+let musicCtx=null;
+pick('#trackIn',async f=>{
+  if(!me()?.premium)return toast("Музыка доступна с Glass Premium");
+  if(f.size>2.5e6)return toast("Файл больше 2,5 МБ");
+  const src=await readFile(f),a=new Audio(src);
+  await new Promise(ok=>{a.onloadedmetadata=a.onerror=ok});
+  if(!isFinite(a.duration))return toast("Это не похоже на аудио");
+  const dur=Math.round(a.duration);
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<form class="glass sh" id="trForm" autocomplete="off"><h3>Новый трек</h3>
+    <div class="glass card"><label class="fr"><input id="trTitle" maxlength="60" placeholder="Название" value="${esc(f.name.replace(/\.[^.]+$/,'').slice(0,60))}"></label>
+    <label class="fr"><input id="trArtist" maxlength="60" placeholder="Исполнитель"></label></div>
+    <p class="hint" style="text-align:center">${mmss(dur)} · ${(f.size/1048576).toFixed(1)} МБ</p>
+    <button class="glass big-btn press blue" id="trGo">Загрузить в профиль</button><button type="button" class="glass big-btn press" id="shClose">Отмена</button></form>`;
+  sheet.hidden=false;$('#shClose').onclick=closeSheet;
+  $('#trForm').onsubmit=async e=>{
+    e.preventDefault();const title=$('#trTitle').value.trim();if(!title)return toast("Напиши название");
+    $('#trGo').disabled=true;$('#trGo').textContent="Загружаю…";
+    const id=fbPush(R(`musicMeta/${uidNow}`)).key;
+    try{await update(R(''),{[`musicMeta/${uidNow}/${id}`]:{title,artist:$('#trArtist').value.trim(),dur,time:Date.now()},[`musicData/${uidNow}/${id}`]:src});
+      closeSheet();toast("Трек добавлен");musicCtx?.refresh()}
+    catch(err){$('#trGo').disabled=false;$('#trGo').textContent="Загрузить в профиль";dbErr(err)}
+  };
+});
+
+async function plPlay(list,i,uid){
+  const same=Pl.uid===uid&&Pl.list[Pl.i]?.id===list[i].id;
+  if(same&&Pl.a.src){Pl.a.paused?Pl.a.play().catch(()=>{}):Pl.a.pause();return}
+  Pl.list=list;Pl.i=i;Pl.uid=uid;Pl.loading=true;plUi();
+  const t=list[i],key=uid+'/'+t.id;let src=Pl.cache.get(key);
+  try{
+    if(!src){src=(await get(R(`musicData/${uid}/${t.id}`))).val();if(!src)throw 0;Pl.cache.set(key,src);if(Pl.cache.size>4)Pl.cache.delete(Pl.cache.keys().next().value)}
+  }catch{Pl.loading=false;plUi();return toast("Трек недоступен")}
+  if(curTrack()!==t)return;
+  Pl.a.src=src;Pl.loading=false;
+  try{await Pl.a.play()}catch{toast("Не получилось воспроизвести")}
+  plUi();
+}
+const plStep=d=>{if(!Pl.list.length)return;const n=(Pl.i+d+Pl.list.length)%Pl.list.length;plPlay(Pl.list,n,Pl.uid)};
+function plStop(){Pl.a.pause();Pl.a.removeAttribute('src');Pl.a.load();Pl.list=[];Pl.i=-1;Pl.uid=null;Pl.loading=false;plUi()}
+Pl.a.onplay=Pl.a.onpause=()=>plUi();
+Pl.a.onended=()=>{Pl.list.length>1?plStep(1):plUi()};
+Pl.a.ontimeupdate=()=>{
+  const d=isFinite(Pl.a.duration)?Pl.a.duration:(curTrack()?.dur||1),p=Pl.a.currentTime/d*100;
+  $('#miniBar')?.style.setProperty('--p',p+'%');
+  const sk=$('#plSeek');if(sk&&!sk.dataset.drag){sk.value=p*10;$('#plCur').textContent=mmss(Pl.a.currentTime)}
+};
+function plUi(){
+  const t=curTrack(),mini=$('#mini');
+  if(!t){mini.hidden=true;if($('#plFull'))closeSheet();document.querySelectorAll('.trk.on').forEach(r=>r.classList.remove('on'));return}
+  const owner=users[Pl.uid],playing=!Pl.a.paused&&!Pl.loading;
+  mini.hidden=false;
+  $('#miniT').textContent=t.title;$('#miniA').textContent=(t.artist||owner?.name||"");
+  $('#miniPlay').innerHTML=Pl.loading?'<span class="spin"></span>':icon(playing?'pause':'play');
+  mini.classList.toggle('playing',playing);
+  document.querySelectorAll('.trk').forEach(r=>{
+    const box=r.closest('.musHolder');const on=box&&box.dataset.u===Pl.uid&&Pl.list[+r.dataset.i]?.id===t.id;
+    r.classList.toggle('on',!!on);
+    r.querySelector('.trkplay').innerHTML=on&&playing?'<span class="eq"><i></i><i></i><i></i></span>':icon('play');
+  });
+  if($('#plFull')){
+    $('#plTitle').textContent=t.title;$('#plArtist').textContent=t.artist||owner?.name||"";
+    $('#plPlay').innerHTML=Pl.loading?'<span class="spin"></span>':icon(playing?'pause':'play');
+    $('#plFull').classList.toggle('playing',playing);$('#plDur').textContent=mmss(isFinite(Pl.a.duration)?Pl.a.duration:t.dur||0);
+  }
+}
+$('#miniPlay').onclick=e=>{e.stopPropagation();if(Pl.loading)return;Pl.a.paused?Pl.a.play().catch(()=>{}):Pl.a.pause()};
+$('#miniClose').onclick=e=>{e.stopPropagation();plStop()};
+$('#miniBar').onclick=()=>openPlayer();
+function openPlayer(){
+  const t=curTrack();if(!t)return;
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<div class="glass sh" id="plFull"><div class="cover"><div class="disc"></div><div class="coverbars"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h3 id="plTitle" style="margin-bottom:2px"></h3><p class="hint" id="plArtist" style="text-align:center;padding:0 0 8px"></p>
+    <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Перемотка"><div class="plt"><small id="plCur">0:00</small><small id="plDur">0:00</small></div>
+    <div class="plc"><button class="glass round press" id="plPrev" aria-label="Предыдущий">${icon('prev')}</button><button class="glass round press blue plbig" id="plPlay" aria-label="Играть"></button><button class="glass round press" id="plNext" aria-label="Следующий">${icon('next')}</button></div>
+    <button class="glass big-btn press" id="shClose" style="margin-top:12px">Закрыть</button></div>`;
+  sheet.hidden=false;plUi();
+  $('#plCur').textContent=mmss(Pl.a.currentTime);
+  const sk=$('#plSeek');sk.value=(isFinite(Pl.a.duration)?Pl.a.currentTime/Pl.a.duration:0)*1000;
+  sk.oninput=()=>{sk.dataset.drag="1";$('#plCur').textContent=mmss(sk.value/1000*(isFinite(Pl.a.duration)?Pl.a.duration:t.dur||0))};
+  sk.onchange=()=>{if(isFinite(Pl.a.duration))Pl.a.currentTime=sk.value/1000*Pl.a.duration;delete sk.dataset.drag};
+  $('#plPlay').onclick=()=>{if(!Pl.loading)Pl.a.paused?Pl.a.play().catch(()=>{}):Pl.a.pause()};
+  $('#plPrev').onclick=()=>plStep(-1);$('#plNext').onclick=()=>plStep(1);$('#shClose').onclick=closeSheet;
+}
+
+/* ================= ПЕРЕДАЧА NFT И ПОДАРОЧНЫЕ СООБЩЕНИЯ ================= */
+const TRANSFER_FEE=25;
+function burst(host){
+  const conf=document.createElement('div');conf.className="confetti";host.append(conf);
+  const cols=['#ffd166','#ff6b9a','#6ad7ff','#8dff9a','#ffffff','#b48bff'];
+  for(let k=0;k<34;k++){const i=document.createElement('i'),a=Math.random()*6.283,d=60+Math.random()*110;
+    i.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--r:${Math.random()*720-360}deg;background:${cols[k%cols.length]};animation-delay:${Math.random()*.2}s`;conf.append(i)}
+  setTimeout(()=>conf.remove(),2200);
+}
+async function giftMsg(toId,n,kind){
+  const k=keyOf(uidNow,toId),id=fbPush(R(`chats/${k}/msgs`)).key,time=Date.now(),name=ITEMS[n.type]?.name||"NFT";
+  const msg={from:uidNow,time,type:'gift',nft:n.id,item:n.type,num:n.num,bg:n.bg,kind};
+  const last={type:'gift',from:uidNow,time,text:`${name} #${n.num}`};
+  try{
+    await update(R(''),{[`chats/${k}/msgs/${id}`]:msg,[`userChats/${uidNow}/${k}/other`]:toId,[`userChats/${uidNow}/${k}/last`]:last,[`userChats/${uidNow}/${k}/unread`]:0,
+      [`userChats/${toId}/${k}/other`]:uidNow,[`userChats/${toId}/${k}/last`]:last});
+    runTransaction(R(`userChats/${toId}/${k}/unread`),v=>(v||0)+1).catch(()=>{});
+  }catch(e){dbErr(e)}
+}
+function openTransfer(id){
+  const n=nfts[id];if(!n||n.owner!==uidNow)return;
+  const it=ITEMS[n.type],lack=TRANSFER_FEE-(bal[uidNow]||0);
+  sheet.dataset.lock="";
+  sheet.innerHTML=`<form class="glass sh" id="tfForm" autocomplete="off"><h3>Передать NFT</h3>
+    <div style="width:46%;margin:0 auto 10px">${tile(n.type,n.bg,`<i class="num">#${n.num}</i>`)}</div>
+    <p class="hint" style="text-align:center;padding-top:0">${esc(it.name)} #${n.num}. Передача стоит ${coin(14)} ${TRANSFER_FEE}</p>
+    <label class="glass search" style="margin-bottom:4px"><input id="tfTo" placeholder="@юзернейм получателя целиком" autocapitalize="off"></label>
+    <small class="hint" id="tfState" style="display:block;padding:2px 10px 8px">Напиши юзернейм полностью</small>
+    <button class="glass big-btn press blue" id="tfGo" disabled>${lack>0?`Не хватает ${fmt(lack)}`:`Передать за ${coin(16)} ${TRANSFER_FEE}`}</button>
+    <button type="button" class="glass big-btn press" id="shClose">Отмена</button></form>`;
+  sheet.hidden=false;let to=null;
+  $('#shClose').onclick=closeSheet;
+  $('#tfTo').oninput=()=>{
+    const v=$('#tfTo').value.trim().replace(/^@/,'').toLowerCase(),st=$('#tfState');to=null;
+    if(!v){st.textContent="Напиши юзернейм полностью";st.className="hint"}
+    else{const u=Object.values(users).find(x=>x.id!==uidNow&&[x.user,...x.extra].some(y=>y.toLowerCase()===v));
+      if(u){to=u.id;st.innerHTML=`Получатель: ${esc(u.name)}${tick(u)}${star(u)}`;st.className="hint ok"}else{st.textContent="Пользователь не найден";st.className="hint bad"}}
+    $('#tfGo').disabled=lack>0||!to;
+  };
+  $('#tfForm').onsubmit=async e=>{
+    e.preventDefault();if(!to||lack>0)return;$('#tfGo').disabled=true;
+    try{
+      await update(R(''),{[`nfts/${id}/owner`]:to,[`nfts/${id}/from`]:uidNow,[`nfts/${id}/pinned`]:null});
+      await runTransaction(R(`balances/${uidNow}`),v=>(v||0)>=TRANSFER_FEE?(v||0)-TRANSFER_FEE:undefined);
+      closeSheet();toast("NFT передан");
+      await giftMsg(to,{...n,id},'transfer');openChat(to);
+    }catch(err){$('#tfGo').disabled=false;dbErr(err)}
+  };
 }
 
 /* ================= АДМИН-ПАНЕЛЬ ================= */
