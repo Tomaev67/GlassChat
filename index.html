@@ -320,20 +320,20 @@ input[type=range]{width:100%;accent-color:#3b9fdc;height:30px}
 .deskEmpty{display:none}
 @media(min-width:900px){
   body{background:radial-gradient(1200px 700px at 20% 0%,#0b2236 0%,#000 60%),#000}
-  .phone{width:min(1320px,calc(100vw - 48px));height:min(880px,calc(100dvh - 48px));border-radius:30px;box-shadow:0 0 0 1.5px #ffffff22,0 30px 90px #000c}
-  #main{right:auto;width:380px;border-right:1px solid #ffffff14;z-index:3}
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+  #main{right:auto;width:clamp(340px,28vw,460px);border-right:1px solid #ffffff14;z-index:3}
   .open #main,.chopen #main{transform:none;filter:none}
-  #room,#chan,#market,#admin{left:380px}
+  #room,#chan,#market,#admin{left:clamp(340px,28vw,460px)}
   #room,#chan{z-index:2}
   #market,#admin{z-index:6}
   .info #room,.info #chan{right:420px}
   #info{left:auto;right:0;width:420px;border-left:1px solid #ffffff14;z-index:6;box-shadow:-20px 0 60px #0008}
-  .mini{right:auto;width:352px}
-  .deskEmpty{display:grid;position:absolute;left:380px;right:0;top:0;bottom:0;place-items:center;z-index:1;pointer-events:none}
+  .mini{right:auto;width:calc(clamp(340px,28vw,460px) - 28px)}
+  .deskEmpty{display:grid;position:absolute;left:clamp(340px,28vw,460px);right:0;top:0;bottom:0;place-items:center;z-index:1;pointer-events:none}
   .phone.open .deskEmpty,.phone.chopen .deskEmpty{display:none}
   .deskEmpty div{padding:10px 20px;border-radius:22px;font-size:14px;color:#ffffffaa}
   #msgs,#posts{padding-left:max(14px,calc((100% - 760px)/2));padding-right:max(14px,calc((100% - 760px)/2))}
-  .toast{left:calc(50% + 190px)}
+  .toast{left:calc(50% + 14vw)}
   .sh{width:min(420px,92%)}
 }
 </style>
